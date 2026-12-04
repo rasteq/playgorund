@@ -1966,8 +1966,8 @@ body{
     @media (hover: hover) and (pointer: fine) {
       .program-card.soon:hover{transform:translateY(-2px);opacity:0.95;}
     }
-    .pc-action-soon{color:#64748B;}
-    [data-theme="dark"] .pc-action-soon{color:#94A3B8;}
+    
+    
     [data-theme="dark"] .program-card{
       background:#161616;border:1px solid rgba(255,255,255,0.08);box-shadow:0 12px 35px -5px rgba(0,0,0,0.55);
     }
@@ -2003,7 +2003,7 @@ body{
 
     .pc-body{margin-top:14px;}
     .program-card h2{
-      font-family:var(--disp);font-size:clamp(17.5px, 1.8vw + 10px, 20.5px);font-weight: 700;letter-spacing:-0.02em;
+      font-family:var(--disp);font-size:clamp(19.5px, 1vw + 16px, 24.5px);font-weight: 700;letter-spacing:-0.02em;
       color:#0F172A;margin:0;line-height:1.24;text-wrap:balance;
     }
     [data-theme="dark"] .program-card h2{color:#FFFFFF;}
@@ -2018,11 +2018,11 @@ body{
     [data-theme="dark"] .pc-footer{border-top-color:rgba(255,255,255,0.06);}
 
     .pc-action{
-      display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;
-      color:#0F172A;transition:color 0.25s ease;
+      display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;
+      color:#64748B;transition:color 0.25s ease;
     }
-    [data-theme="dark"] .pc-action{color:#F1F5F9;}
-    .program-card:hover .pc-action{color:#000000;}
+    [data-theme="dark"] .pc-action{color:#94A3B8;}
+    .program-card:hover .pc-action{color:#0F172A;}
     [data-theme="dark"] .program-card:hover .pc-action{color:#FFFFFF;}
     .pc-arrow{display:inline-block;transition:transform 0.3s cubic-bezier(0.2,0.8,0.25,1);}
     .program-card:hover .pc-arrow{transform:translateX(4px);}
@@ -2997,12 +2997,12 @@ body{
       box-shadow:0 2px 8px rgba(0, 0, 0, 0.35);
       animation:pillGlowDark 3s ease-in-out infinite;
     }
-    .dept-track-text{font-family:var(--sans);font-size:15px;font-weight:600;color:#64748B;}
-    [data-theme="dark"] .dept-track-text{color:#94A3B8;}
+    
+    
 
     @media (max-width: 640px) {
       .dept-eyebrow{gap:10px;margin-bottom:0;}
-      .dept-track-text{font-size:12.5px;}
+      
     }
 
     .dept-title-row{
@@ -3110,84 +3110,25 @@ body{
       border-color: #FFFFFF;
       color: #0F172A;
     }
-    [data-theme="dark"] .year-pills{
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(255, 255, 255, 0.08);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
-    }
-    .year-pill{
-      position: relative;
-      z-index: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: none;
-      background: var(--year-pill-bg);
-      box-shadow: var(--year-pill-shadow);
-      outline: none;
-      font-family: var(--disp);
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #64748B;
-      padding: 6px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: color 0.2s ease;
-      white-space: nowrap;
-      text-decoration: none;
-      line-height: 1.4;
-    }
-    .year-pill:hover{
-      color: #0F172A;
-    }
-    .year-pill.active{
-      color: #0F172A;
-      font-weight: 700;
-    }
-    [data-theme="dark"] .year-pill{
-      color: #94A3B8;
-    }
-    [data-theme="dark"] .year-pill:hover{
-      color: #FFFFFF;
-    }
-    [data-theme="dark"] .year-pill.active{
-      color: #FFFFFF;
-      font-weight: 700;
-    }
-    .year-pill:focus,
-    .year-pill:focus-visible{
-      outline: none;
-    }
+    
+    
+    
+    
+    
+    
+    
+    
 
     /* Sliding Active Pill Indicator for Year/Semester Switcher */
-    .year-indicator {
-      position: absolute;
-      top: 4px;
-      left: 0;
-      height: calc(100% - 8px);
-      border-radius: 999px;
-      background: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
-      pointer-events: none;
-      z-index: 0;
-      transition: transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1), width 0.35s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.2s ease;
-      will-change: transform, width;
-      opacity: 0;
-    }
-    .year-indicator.ready {
-      opacity: 1;
-    }
-    [data-theme="dark"] .year-indicator {
-      background: rgba(255,255,255,0.18);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
+    
+    
+    
 
     @media (max-width:767px){
       .dept-header-wrap{margin-bottom:var(--dept-header-mb);}
       .dept-title-row{flex-direction:column;align-items:flex-start;gap:14px;}
-      .year-pills{width:100%;display:flex;justify-content:space-between;padding:4px;height:40px;box-sizing:border-box;}
-      .year-pill{flex:1;text-align:center;padding:6px 4px;font-size:12.5px;}
+      
+      
     }
 
     .subject-card{
@@ -3343,9 +3284,7 @@ body{
     }
 
     /* ===== DYNAMIC SUMMARY ROW & YEAR TOTAL BLOCK THEMES ===== */
-    .year-total-block {
-      transition: background 0.3s ease, border-color 0.3s ease;
-    }
+    
     tr.total {
       transition: background 0.3s ease;
     }
@@ -3357,13 +3296,11 @@ body{
     }
 
     /* 1. Default State (When GPA is 0.00 or no grades are selected) */
-    tr.total.state-default,
-    .year-total-block.state-default {
+    tr.total.state-default{
       background: #F8FAFC;
       border-color: rgba(226, 232, 240, 0.9);
     }
-    [data-theme="dark"] tr.total.state-default,
-    [data-theme="dark"] .year-total-block.state-default {
+    [data-theme="dark"] tr.total.state-default{
       background: rgba(255, 255, 255, 0.03);
       border-color: rgba(255, 255, 255, 0.08);
     }
@@ -3381,13 +3318,11 @@ body{
     }
 
     /* 2. Success State (When valid grades are selected and GPA >= 2.00) */
-    tr.total.state-pass,
-    .year-total-block.state-pass {
+    tr.total.state-pass{
       background: rgba(16, 185, 129, 0.08);
       border-color: rgba(16, 185, 129, 0.25);
     }
-    [data-theme="dark"] tr.total.state-pass,
-    [data-theme="dark"] .year-total-block.state-pass {
+    [data-theme="dark"] tr.total.state-pass{
       background: rgba(16, 185, 129, 0.14);
       border-color: rgba(16, 185, 129, 0.25);
     }
@@ -3405,13 +3340,11 @@ body{
     }
 
     /* 3. Fail/Warning State (If any selected subject has 'F' or GPA < 2.00) */
-    tr.total.state-fail,
-    .year-total-block.state-fail {
+    tr.total.state-fail{
       background: rgba(237, 32, 36, 0.08);
       border-color: rgba(237, 32, 36, 0.22);
     }
-    [data-theme="dark"] tr.total.state-fail,
-    [data-theme="dark"] .year-total-block.state-fail {
+    [data-theme="dark"] tr.total.state-fail{
       background: rgba(237, 32, 36, 0.14);
       border-color: rgba(237, 32, 36, 0.22);
     }
@@ -3972,7 +3905,7 @@ body{
       background:#161718;border-color:rgba(255,255,255,0.1);
       box-shadow:0 28px 70px rgba(0,0,0,0.75);
     }
-    .modal-card-slate.compact{max-width:440px;}
+    
 
     /* Perfect Center Alignment for Coming Soon Popup Across All Screen Sizes */
     #soonModalOverlay{
@@ -4005,12 +3938,8 @@ body{
       }
     }
 
-    .modal-watermark{
-      pointer-events:none;position:absolute;bottom:-12px;right:-8px;
-      font-family:var(--mono);font-size:60px;font-weight:900;
-      color:rgba(15,16,16,0.035);user-select:none;line-height:1;
-    }
-    [data-theme="dark"] .modal-watermark{color:rgba(255,255,255,0.035);}
+    
+    
 
     .m-header{
       display:flex;align-items:center;justify-content:space-between;
@@ -4044,39 +3973,22 @@ body{
       box-shadow:0 4px 14px rgba(0,0,0,0.5);color:#FFFFFF;
     }
     
-    .m-badge-row{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:16px;}
-    .soon-top-bar{
-      display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;
-      margin-bottom:16px;position:relative;z-index:10;
-    }
-    .soon-badges-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
     
     
-    .m-soon-pill{
-      display:inline-flex;align-items:center;gap:6.5px;border-radius:999px;
-      background:#F8FAFC;padding:5px 12px;
-      font-family:var(--mono);font-size:11px;font-weight:700;
-      color:#475569;border:1px solid rgba(226,232,240,0.9);
-      letter-spacing:.02em;
-    }
-    [data-theme="dark"] .m-soon-pill{background:#1F1F1F;border-color:rgba(255,255,255,0.08);color:#BCBCBC;}
-    .m-soon-dot{
-      width:6px;height:6px;border-radius:50%;background:#F43F5E;
-      box-shadow:0 0 6px rgba(244,63,94,0.4);
-      animation:soonDotPulse 2s ease-in-out infinite;
-    }
+    
+    
+    
+    
+    
+    
     @keyframes soonDotPulse{
       0%, 100%{transform:scale(1);opacity:1;}
       50%{transform:scale(0.7);opacity:0.45;}
     }
 
-    .soon-body-wrap{position:relative;z-index:10;margin-bottom:16px;}
-    .soon-title{
-      font-family:var(--disp);font-size:22px;font-weight:800;
-      color:var(--text);margin:0 0 8px;letter-spacing:-0.02em;line-height:1.25;
-      font-feature-settings:'case' 1;
-    }
-    .soon-year-range{display:inline-block;white-space:nowrap;font-feature-settings:'case' 1;}
+    
+    
+    
     /* Mobile Native Touch & Smooth Scroll Guard */
     .program-card,
     .subject-card,
@@ -4090,8 +4002,7 @@ body{
     .menu-btn,
     .csel-trigger,
     .prog-pill,
-    .badge,
-    .m-badge-row {
+    .badge{
       -webkit-touch-callout: none;
       -webkit-user-select: none;
       user-select: none;
@@ -4102,34 +4013,17 @@ body{
       user-select: text;
     }
 
-    .soon-sub{
-      font-size:13.5px;line-height:1.6;color:var(--muted);margin:0;font-weight:500;
-    }
-    [data-theme="dark"] .soon-sub{color:#94A3B8;}
+    
+    
 
-    .m-callout{
-      display:flex;align-items:flex-start;gap:11px;
-      padding:13px 15px;border-radius:14px;background:#F8FAFC;
-      border:1px solid rgba(226,232,240,0.85);position:relative;z-index:10;
-    }
-    [data-theme="dark"] .m-callout{
-      background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.08);
-    }
-    .m-callout-icon{
-      width:22px;height:22px;min-width:22px;border-radius:7px;
-      background:rgba(100,116,139,0.08);color:#64748B;
-      display:flex;align-items:center;justify-content:center;
-      flex-shrink:0;margin-top:1px;
-    }
-    [data-theme="dark"] .m-callout-icon{
-      background:rgba(255,255,255,0.08);color:#94A3B8;
-    }
-    .m-callout p{
-      margin:0;font-size:12.5px;line-height:1.55;color:#64748B;font-weight:500;
-    }
-    [data-theme="dark"] .m-callout p{color:#CBD5E1;}
+    
+    
+    
+    
+    
+    
 
-    .soon-footer-action{position:relative;z-index:10;margin-top:20px;display:flex;justify-content:center;}
+    
 
     @media (max-width:500px){.si-grid{grid-template-columns:1fr;}}
     .modal-card-slate .csel-trigger-form{
@@ -6029,15 +5923,8 @@ body{
         font-size: 7.5px;
         letter-spacing: 0;
       }
-      .year-pills {
-        padding: 3px;
-        height: 36px;
-        gap: 1px;
-      }
-      .year-pill {
-        padding: 4px 2px;
-        font-size: 11.5px;
-      }
+      
+      
       .contact-form-card {
         padding: 14px 8px;
         border-radius: 16px;
@@ -6272,14 +6159,7 @@ body{
       min-width: 0;
       flex: 1 1 auto;
     }
-    .ysc-title {
-      font-family: var(--disp, sans-serif);
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text, #0F172A);
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-    }
+    
     .ysc-sub {
       font-size: 13px;
       color: var(--dim, #64748B);
@@ -7286,9 +7166,7 @@ body{
       .rh-year-summary {
         gap: 6px;
       }
-      .rh-year-summary .ysc-title {
-        font-size: 13px;
-      }
+      
       .rh-year-summary .ysc-sub {
         font-size: 10px;
       }
@@ -7359,7 +7237,7 @@ body{
     ============================================================ */
 
     /* Universal Text Wrapping Safety */
-    .ysc-title, .ysc-sub, .card-dt-val, .card-hero-label {
+     .ysc-sub{
       overflow-wrap: break-word;
       word-break: normal;
     }
@@ -7389,9 +7267,7 @@ body{
     /* Screens <= 640px */
     @media (max-width: 640px) {
       
-      .ysc-title {
-        font-size: 15px;
-      }
+      
       .ysc-sub {
         font-size: 12.5px;
       }
@@ -7405,10 +7281,7 @@ body{
     /* Screens <= 411px (All standard iPhones 375/390px & Androids 360/411px) */
     @media (max-width: 411px) {
       
-      .ysc-title {
-        font-size: 14.5px;
-        line-height: 1.25;
-      }
+      
       .ysc-sub {
         font-size: 12px;
         line-height: 1.35;
@@ -7436,36 +7309,18 @@ body{
         max-width: 295px;
         width: 100%;
       }
-      .card-inner {
-        padding: 18px 16px;
-      }
-      .card-cgpa-number {
-        font-size: 40px;
-      }
-      .card-scale-tag {
-        font-size: 14px;
-        margin-left: 6px;
-      }
-      .card-details-box {
-        padding: 10px 12px;
-        gap: 7px;
-      }
-      .card-detail-row {
-        font-size: 11px;
-      }
-      .card-footer {
-        font-size: 9.5px;
-        margin-top: 14px;
-        padding-top: 10px;
-      }
+      
+      
+      
+      
+      
+      
     }
 
     /* Screens <= 360px (Compact devices & small Androids) */
     @media (max-width: 360px) {
       
-      .ysc-title {
-        font-size: 13.5px;
-      }
+      
       .ysc-sub {
         font-size: 11px;
         line-height: 1.3;
@@ -7489,49 +7344,27 @@ body{
       .share-card-container {
         max-width: 275px;
       }
-      .card-inner {
-        padding: 16px 12px;
-      }
-      .card-cgpa-number {
-        font-size: 34px;
-      }
-      .card-scale-tag {
-        font-size: 12.5px;
-        margin-left: 4px;
-      }
-      .card-details-box {
-        padding: 8px 10px;
-        gap: 6px;
-      }
-      .card-detail-row {
-        font-size: 10.5px;
-      }
+      
+      
+      
+      
+      
     }
 
     /* Screens <= 319px (Galaxy Fold Cover & Ultra-compact 280px screens) */
     @media (max-width: 319px) {
       
-      .ysc-title {
-        font-size: 13px;
-      }
+      
       .ysc-sub {
         font-size: 10.5px;
       }
       .share-card-container {
         max-width: 245px;
       }
-      .card-inner {
-        padding: 12px 8px;
-      }
-      .card-cgpa-number {
-        font-size: 30px;
-      }
-      .card-scale-tag {
-        font-size: 11px;
-      }
-      .card-detail-row {
-        font-size: 10px;
-      }
+      
+      
+      
+      
     }
 
     /* ============================================================
@@ -8601,10 +8434,7 @@ body{
     ============================================================ */
     
     
-    .m-soon-pill {
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    
     @media (min-width: 1024px) {
       .program-card {
         padding: 18px 18px 16px 18px;
@@ -8612,11 +8442,7 @@ body{
       
       
       
-      .m-soon-pill {
-        padding: 4px 10px;
-        font-size: 10.5px;
-        gap: 5px;
-      }
+      
     }
 
     /* ============================================================
@@ -8630,9 +8456,7 @@ body{
     tr.total.state-pass td,
     [data-theme="dark"] tr.total.state-pass td,
     tr.total.state-fail td,
-    [data-theme="dark"] tr.total.state-fail td,
-    .year-total-block tr.total td,
-    [data-theme="dark"] .year-total-block tr.total td {
+    [data-theme="dark"] tr.total.state-fail td{
       border: none;
       border-top: none;
       border-bottom: none;
@@ -9691,52 +9515,6 @@ main {
 
 </main>
 
-<!-- ================= SOON-DEPARTMENT POPUP ================= -->
-<!-- ================= SOON-DEPARTMENT POPUP ================= -->
-<div class="modal-overlay" id="soonModalOverlay" onclick="if(event.target===this) closeSoonModal()">
-  <div class="modal-card-slate compact soon-modal-card" data-lenis-prevent>
-    <!-- Faint Corner Watermark -->
-    <span class="modal-watermark" id="soonDeptWatermark">ENG</span>
-
-    <!-- 1. Header: Department Code Badge & Coming Soon Pill -->
-    <div class="m-badge-row soon-top-bar">
-      <div class="soon-badges-group">
-        
-        <span class="m-soon-pill">
-          <span class="m-soon-dot"></span>
-          Next up
-        </span>
-      </div>
-    </div>
-
-    <!-- 2. Department Title & Notice -->
-    <div class="soon-body-wrap">
-      <h2 class="soon-title" id="soonDeptName">Department</h2>
-      <p class="soon-sub" id="soonDeptMsg">The result calculator for this program will be available soon - our team is currently structuring and verifying the credit rules.</p>
-    </div>
-
-    <!-- 3. Advisory Callout Box -->
-    <div class="m-callout soon-callout" id="soonDeptNoteWrap">
-      <div class="m-callout-icon">
-        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      </div>
-      <p id="soonDeptNote">This program may have a slightly different grading scheme once it is officially added.</p>
-    </div>
-
-    <!-- 4. Action Button -->
-    <div class="soon-footer-action">
-      <button class="m-btn-primary" onclick="closeSoonModal()" type="button">
-        <span>Got it</span>
-        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12h14m-6-6l6 6-6 6"/>
-        </svg>
-      </button>
-    </div>
-  </div>
-</div>
-
 <!-- ================= STUDENT INFORMATION / DOWNLOAD POPUP MODAL ================= -->
 <div class="modal-overlay" id="studentInfoOverlay" onclick="if(event.target===this) closeStudentInfoModal()">
   <div class="modal-card-slate" data-lenis-prevent>
@@ -10269,10 +10047,6 @@ main {
   };
   function unitFullLabel(key, n){ return `${UNIT_ORDINAL_WORD[n] || n+'th'} ${unitWord(key)}`; }
 
-  function displayProgramTitle(title){
-    return title || 'Universal CGPA';
-  }
-
   function updateGradingHeader(deptName, prog){
     const sessEl = document.getElementById('gradingDeptSession');
     const isSem = activeSyllabus === 'semester';
@@ -10416,28 +10190,7 @@ main {
   let currentYear = 1;
 
   function renderPrograms(){
-    document.getElementById('programGrid').innerHTML = PROGRAMS.map(p=>{
-      if(!p.active){
-        const modalTitle = p.displayTitle || p.title;
-        const cleanTitle = modalTitle.replace(/'/g, "\\'");
-        return `
-      <div class="program-card soon" role="button" tabindex="0"
-        onclick="openSoonModal('${cleanTitle}', '${p.code || ''}')"
-        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSoonModal('${cleanTitle}', '${p.code || ''}');}">
-        <span class="pc-watermark">${p.code || ''}</span>
-        <div>
-          <div class="pc-body">
-            <h2>${p.displayTitle || p.title}</h2>
-          </div>
-        </div>
-        <div class="pc-footer">
-          <span class="pc-action pc-action-soon">
-            <span>Not available yet</span>
-          </span>
-        </div>
-      </div>`;
-      }
-      return `
+    document.getElementById('programGrid').innerHTML = PROGRAMS.map(p=>`
       <div class="program-card" role="button" tabindex="0"
         onclick="openProgram('${p.key}')"
         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProgram('${p.key}');}">
@@ -10453,29 +10206,11 @@ main {
             <span class="pc-arrow">→</span>
           </span>
         </div>
-      </div>`;
-    }).join('');
-  }
-
-  const SESSION_SHORT = {'year':'Year-wise','semester':'Semester-wise'};
-  function glassPillClassFor(key){
-    if(key === 'semester') return 'ac-pass';
-    return 'ac-2024';
-  }
-
-  function deptAbbrev(name){
-    const words = (name || '').split(' ').filter(w=>w && !['and','of','to'].includes(w.toLowerCase()));
-    if(words.length>=2) return words.slice(0,4).map(w=>w[0]).join('').toUpperCase();
-    return (name || '').replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase();
+      </div>`).join('');
   }
 
   function openProgram(key){
     const prog = PROGRAMS.find(p=>p.key===key);
-    if(prog && !prog.active){
-      const modalTitle = (prog.displayTitle || prog.title) + ' (' + prog.tag.replace(' Syllabus','') + ')';
-      openSoonModal(modalTitle, prog.code || '');
-      return;
-    }
     activeSyllabus = key;
     openGrading(prog ? (prog.displayTitle || prog.title) : key);
   }
@@ -10731,8 +10466,6 @@ main {
         closeHelpSupportSheet();
       } else if (siModal && siModal.classList.contains('open')) {
         closeStudentInfoModal();
-      } else if (soonModal && soonModal.classList.contains('open')) {
-        closeSoonModal();
       } else if (menuOverlay && menuOverlay.classList.contains('open')) {
         closeMobileMenu();
       }
@@ -10750,7 +10483,7 @@ let activeModalLocks = 0;
   // Natural scroll: when mouse is on card, scroll does nothing; when outside, original page scroll continues!
   window.addEventListener('wheel', function(e){
     if(activeModalLocks > 0){
-      const card = e.target && e.target.closest && e.target.closest('.modal-card-slate, .soon-modal-card');
+      const card = e.target && e.target.closest && e.target.closest('.modal-card-slate');
       if(card){
         const scrollable = e.target.closest('.modal-body, .share-sheet-scroll-body, .si-body-scroll, .help-support-body, .drawer-body');
         if(scrollable && scrollable.scrollHeight > scrollable.clientHeight){
@@ -10766,45 +10499,12 @@ let activeModalLocks = 0;
   // Universal Escape key closes any open modal layer
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape'){
-      const soon = document.getElementById('soonModalOverlay');
-      if(soon && soon.classList.contains('open')) closeSoonModal();
       const si = document.getElementById('studentInfoOverlay');
       if(si && si.classList.contains('open')) closeStudentInfoModal();
       const sc = document.getElementById('shareCardModalOverlay');
       if(sc && sc.classList.contains('open')) closeShareCardModal();
     }
   });
-
-  function formatRomanNumerals(str){
-    if(!str || typeof str !== 'string') return str;
-    return str
-      .replace(/\s*[Ⅷ]|(?:\s+|-)(VIII)\b/g, '-VIII')
-      .replace(/\s*[Ⅶ]|(?:\s+|-)(VII)\b/g, '-VII')
-      .replace(/\s*[Ⅵ]|(?:\s+|-)(VI)\b/g, '-VI')
-      .replace(/\s*[Ⅳ]|(?:\s+|-)(IV)\b/g, '-IV')
-      .replace(/\s*[Ⅴ]|(?:\s+|-)(V)\b/g, '-V')
-      .replace(/\s*[Ⅲ]|(?:\s+|-)(III)\b/g, '-III')
-      .replace(/\s*[Ⅱ]|(?:\s+|-)(II)\b/g, '-II')
-      .replace(/\s*[Ⅰ]|(?:\s+|-)(I)\b/g, '-I');
-  }
-
-  function openSoonModal(name, code){
-    const abbrev = code || deptAbbrev(name);
-    const codeBadge = (code || '').replace('-', ' · ');
-    const safeTitle = (name || '').replace(/(\d{4})[--\u2011\u2013](\d{2})/g, '$1-$2');
-    const titleEl = document.getElementById('soonDeptName');
-    if(titleEl){
-      titleEl.innerHTML = safeTitle.replace(/(\(\d{4}-\d{2}\))/g, '<span class="soon-year-range">$1</span>');
-    }
-    const wm = document.getElementById('soonDeptWatermark');
-    if(wm) wm.textContent = abbrev;
-    const snOv = document.getElementById('soonModalOverlay'); if(snOv){ snOv.scrollTop = 0; snOv.classList.add('open'); }
-    lockScroll();
-  }
-  function closeSoonModal(){
-    document.getElementById('soonModalOverlay').classList.remove('open');
-    unlockScroll();
-  }
 
   function validateNumericField(id, max, wrapId){
     const el = document.getElementById(id);
@@ -11957,7 +11657,6 @@ let activeModalLocks = 0;
     updateNavIndicator();
     if(id === 'grading'){
       if (typeof resetResultHubToOverall === 'function') resetResultHubToOverall(true);
-      requestAnimationFrame(updateYearIndicator);
       requestAnimationFrame(updateResultHubTabIndicator);
       requestAnimationFrame(() => updateOverallBarPosition(true));
     } else if(id === 'contact'){
@@ -11987,7 +11686,6 @@ let activeModalLocks = 0;
     document.querySelectorAll('.mobile-menu-panel a').forEach(a => a.classList.remove('active'));
 
     closeMobileMenu();
-    closeSoonModal();
     closeStudentInfoModal();
     if(!skipScroll) scrollToTop(true);
     if(pushState !== false){
@@ -12028,30 +11726,14 @@ let activeModalLocks = 0;
     }
   }
 
-  function updateYearIndicator(){
-    const wrap = document.getElementById('yearPills');
-    const ind = document.getElementById('yearIndicator');
-    if(!wrap || !ind) return;
-    if(wrap.style.display === 'none' || window.getComputedStyle(wrap).display === 'none') return;
-    const active = wrap.querySelector('.year-pill.active') || wrap.querySelector('.year-pill');
-    if(!active) return;
-    ind.style.width = active.offsetWidth + 'px';
-    ind.style.transform = 'translateX(' + active.offsetLeft + 'px)';
-    if(!ind.classList.contains('ready')){
-      requestAnimationFrame(() => ind.classList.add('ready'));
-    }
-  }
-
   window.addEventListener('resize', () => {
     updateNavIndicator();
-    updateYearIndicator();
     updateResultHubTabIndicator();
     updateContactTabIndicator();
     updateOverallBarPosition();
   });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
     updateNavIndicator();
-    updateYearIndicator();
     updateResultHubTabIndicator();
     updateContactTabIndicator();
     updateOverallBarPosition();
@@ -12059,7 +11741,6 @@ let activeModalLocks = 0;
   document.addEventListener('DOMContentLoaded', () => {
     if (typeof resetResultHubToOverall === 'function') resetResultHubToOverall();
     updateNavIndicator();
-    updateYearIndicator();
     updateResultHubTabIndicator();
     updateContactTabIndicator();
     updateOverallBarPosition();
@@ -12067,7 +11748,6 @@ let activeModalLocks = 0;
   window.addEventListener('load', () => {
     if (typeof resetResultHubToOverall === 'function') resetResultHubToOverall();
     updateNavIndicator();
-    updateYearIndicator();
     updateResultHubTabIndicator();
     updateContactTabIndicator();
     updateOverallBarPosition();
@@ -12184,16 +11864,7 @@ let activeModalLocks = 0;
     renderYearPills();
     showView('grading');
     renderYear();
-    requestAnimationFrame(updateYearIndicator);
     requestAnimationFrame(updateOverallBarPosition);
-  }
-
-  function setYear(y){
-    currentYear = y;
-    document.querySelectorAll('.year-pill').forEach((p,i)=>p.classList.toggle('active', i===y-1));
-    updateYearIndicator();
-    updatePageTitle('grading');
-    renderYear();
   }
 
   const DEFAULT_UNIVERSAL_ROWS = 3;
@@ -13709,23 +13380,6 @@ window.CustomSelect = { init: build, refresh };
       yearNum: null
     }
   };
-
-  // Helper: Calculate earned and total possible credits for any year accurately
-  function getYearCreditDetails(dept, yr) {
-    const rows = getUniversalRows(yr, activeSyllabus);
-    let earned = 0;
-    let total = 0;
-    rows.forEach(r => {
-      if (!r) return;
-      const cr = parseFloat(r.credit);
-      const grade = GRADES.find(x => x.g === r.grade);
-      if (grade && cr > 0) {
-        total += cr;
-        if (grade.g !== 'F') earned += cr;
-      }
-    });
-    return { earned, total };
-  }
 
   function openShareCardForYear(yearNum) {
     const yr = yearNum || currentYear || 1;
