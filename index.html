@@ -1674,7 +1674,7 @@ body{
       font-weight: 600;
     }
 
-    main{padding-bottom:60px;padding-top:var(--header-h, 64px);}
+    main{padding-bottom:16px;padding-top:var(--header-h, 64px);}
 
     
     
@@ -3447,7 +3447,7 @@ body{
       justify-content:center;
       align-items:center;
       width:100%;
-      margin:36px auto 28px;
+      margin:28px auto 8px;
     }
     
     [data-theme="dark"] :focus,
@@ -4117,12 +4117,12 @@ body{
     ============================================================ */
     #view-about, #view-contact, #view-faq {
       padding-top: 36px;
-      padding-bottom: 56px;
+      padding-bottom: 8px;
     }
     @media (max-width: 640px) {
       #view-about, #view-contact, #view-faq {
         padding-top: 24px;
-        padding-bottom: 40px;
+        padding-bottom: 8px;
       }
     }
 
@@ -7572,7 +7572,20 @@ body{
       text-align: center;
       outline: none;
       box-sizing: border-box;
+      -moz-appearance: textfield;
+      appearance: textfield;
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button,
+    .credit-input::-webkit-outer-spin-button,
+    .credit-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
     }
     table.marksheet td.grade .csel-wrap {
       width: clamp(72px, 17vw, 190px);
@@ -8485,7 +8498,10 @@ body{
 
 body main,
 main {
-  padding-bottom: 90px;
+  padding-bottom: 16px;
+}
+#view-grading {
+  padding-bottom: 24px;
 }
 
     /* ============================================================
