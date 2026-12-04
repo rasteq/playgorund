@@ -10295,9 +10295,9 @@ main {
 
   const PROGRAMS = [
     {key:'honours', title:'Honours', displayTitle:'Bachelor Honours', code:'HON', tag:'', desc:'Calculate your Honours CGPA and year-wise GPA.', active:true},
-    {key:'pass', title:'Degree Pass', displayTitle:'Degree Pass', code:'DEG', tag:'', desc:'Calculate your Degree Pass CGPA and year-wise GPA.', active:false},
+    {key:'pass', title:'Degree Pass', displayTitle:'Degree Pass', code:'DEG', tag:'', desc:'Calculate your Degree Pass CGPA and year-wise GPA.', active:true},
     {key:'masters', title:'Masters', displayTitle:'Masters Final', code:'MAS', tag:'', desc:'Calculate your Masters Final GPA and result summary.', active:true},
-    {key:'prelim', title:'Preliminary to Masters', displayTitle:'Preliminary to Masters', code:'PRE', tag:'', desc:'Calculate your Preliminary to Masters GPA and CGPA.', active:false},
+    {key:'prelim', title:'Preliminary to Masters', displayTitle:'Preliminary to Masters', code:'PRE', tag:'', desc:'Calculate your Preliminary to Masters GPA and CGPA.', active:true},
   ];
 
   const PROGRAM_YEARS = {
@@ -11399,15 +11399,15 @@ let activeModalLocks = 0;
         }
         const semGpa = semCredits ? semPoints/semCredits : 0;
         return `
-        <tr class="rs2-sem-head-row"><td colspan="4">${grp.label}</td></tr>
+        <tr class="rs2-sem-head-row"><td colspan="3">${grp.label}</td></tr>
         ${rowsHtml}
-        <tr class="rs2-sem-total-row"><td colspan="2" class="rs2-total-title">Semester Total</td><td>${semCredits}</td><td class="rs2-gpa-val">GPA ${formatGpa(semGpa)}</td></tr>`;
+        <tr class="rs2-sem-total-row"><td class="rs2-total-title">Semester Total</td><td>${semCredits}</td><td class="rs2-gpa-val">GPA ${formatGpa(semGpa)}</td></tr>`;
       }).join('');
     } else {
       courseRows = rawSubjects.map((s,i)=>{
         if(s && s.type === 'elective' && !vals[i]) return '';
         return buildSubjectRow(s,i).html;
-      }).filter(Boolean).join('');
+      }).filter(Boolean).join('') || `<tr><td colspan="3" style="padding:16px;color:var(--rs2-ink-muted);">No subjects graded yet.</td></tr>`;
     }
 
     const yGpa = creditsAttempted ? points/creditsAttempted : 0;
@@ -11499,7 +11499,6 @@ let activeModalLocks = 0;
       </div>
 
       ${hasEnglishFail ? '<div class="rs2-alert-note"><strong>Academic Requirement Notice:</strong> English (Compulsory) [221109] status is <strong>FAILED (&lt;33%)</strong>. Under National University regulations, this qualifying paper must be cleared to be eligible for degree conferral.</div>' : ''}
-      ${englishFailedOverall ? '<div class="rs2-alert-note"><strong>Academic Requirement Notice:</strong> English (Compulsory) [221109] is marked as <strong>FAILED (&lt;33%)</strong>. Under National University regulations, passing this qualifying course is mandatory for graduation.</div>' : ''}
       <footer class="rs2-footer">
         <div class="rs2-verification-info">
           Result Published Date:<br />
@@ -11696,7 +11695,6 @@ let activeModalLocks = 0;
             const gradeFail = row.grade === 'F';
             rowsHtml += `<tr>
               <td class="rs2-code">${row.code}</td>
-              <td class="rs2-ttl">${formatRomanNumerals(row.name || '').toUpperCase()}</td>
               <td class="rs2-credit">${row.credit}</td>
               <td><span class="rs2-grade-badge${gradeFail?' rs2-fail':''}">${row.grade || '-'}</span></td>
             </tr>`;
@@ -11706,7 +11704,7 @@ let activeModalLocks = 0;
             }
           }
           const semGpa = semCr ? semPts/semCr : 0;
-          return `<tr class="rs2-sem-head-row"><td colspan="4">${grp.label}</td></tr>${rowsHtml}<tr class="rs2-sem-total-row"><td colspan="2" class="rs2-total-title">Semester Total</td><td>${semCr}</td><td class="rs2-gpa-val">GPA ${formatGpa(semGpa)}</td></tr>`;
+          return `<tr class="rs2-sem-head-row"><td colspan="3">${grp.label}</td></tr>${rowsHtml}<tr class="rs2-sem-total-row"><td class="rs2-total-title">Semester Total</td><td>${semCr}</td><td class="rs2-gpa-val">GPA ${formatGpa(semGpa)}</td></tr>`;
         }).join('');
       } else {
         courseRows = mRows.map(row=>{
