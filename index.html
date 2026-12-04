@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Gradzz - National University CGPA Calculator</title>
   <meta name="description" content="Gradzz is a free, no-login universal CGPA &amp; GPA calculator for National University Bangladesh students - built mobile-first for both Year-wise and Semester-wise systems.">
-  <link rel="canonical" href="https://gradzz.app/">
   <!-- Meta Theme & Status Bar Color -->
   <meta name="theme-color" content="#ED2024">
   <meta name="color-scheme" content="light dark">
@@ -13,7 +12,6 @@
   <meta property="og:title" content="Gradzz - National University CGPA Calculator">
   <meta property="og:description" content="Calculate your National University CGPA in seconds - no account, no ads, just an accurate calculator built by students, for students.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://gradzz.app/">
   <meta property="og:image" content="assets/favicon-w.png">
   <meta property="og:image:alt" content="Gradzz Logo">
   <meta name="twitter:card" content="summary">
@@ -26,7 +24,6 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Gradzz",
-    "url": "https://gradzz.app",
     "description": "Free, no-login universal CGPA & GPA calculator for National University Bangladesh students supporting Year-wise and Semester-wise modes.",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "All",
@@ -2029,7 +2026,6 @@ body{
 
     
     @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.65);}}
-    @media (prefers-reduced-motion:reduce){.prog-pill,.dept-session-badge{animation:none;}}
 
     
     
@@ -2966,47 +2962,10 @@ body{
     ============================================================ */
     
     /* ============================================================
-       DEPARTMENT VIEW HEADER & SEGMENTED YEAR PILLS
+       STACKED CURRICULUM CARDS & BOTTOM ADD YEAR/SEM BAR
     ============================================================ */
-    
-    .dept-header-wrap{margin-bottom:var(--dept-header-mb);}
     @media (max-width: 767px) {
-      
-      .dept-header-wrap{margin-bottom:var(--dept-header-mb);}
       .subject-card{margin-bottom:22px;}
-    }
-    .dept-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:0;flex-wrap:wrap;}
-    /* Department Session Badges & Interactive Icons */
-    .prog-pill,
-    .dept-session-badge{
-      display:inline-flex;align-items:center;gap:7px;
-      font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.03em;
-      padding:6px 14px;border-radius:999px;
-      background:rgba(255, 255, 255, 0.88);
-      border:1px solid rgba(203, 213, 225, 0.85);
-      color:#0F172A;
-      box-shadow:0 1px 3px rgba(0, 0, 0, 0.04);
-      animation:pillGlow 3s ease-in-out infinite;
-      transition:background 0.25s ease, color 0.25s ease;
-    }
-    [data-theme="dark"] .prog-pill,
-    [data-theme="dark"] .dept-session-badge{
-      background:rgba(255, 255, 255, 0.06);
-      border:1px solid rgba(255, 255, 255, 0.14);
-      color:#F8FAFC;
-      box-shadow:0 2px 8px rgba(0, 0, 0, 0.35);
-      animation:pillGlowDark 3s ease-in-out infinite;
-    }
-    
-    
-
-    @media (max-width: 640px) {
-      .dept-eyebrow{gap:10px;margin-bottom:0;}
-      
-    }
-
-    .dept-title-row{
-      display:flex;align-items:center;justify-content:space-between;gap:14px 25px;flex-wrap:wrap;
     }
 
     /* Stacked Curriculum Cards & Bottom Add Year/Sem Bar */
@@ -3123,13 +3082,6 @@ body{
     
     
     
-
-    @media (max-width:767px){
-      .dept-header-wrap{margin-bottom:var(--dept-header-mb);}
-      .dept-title-row{flex-direction:column;align-items:flex-start;gap:14px;}
-      
-      
-    }
 
     .subject-card{
       position:relative;overflow:hidden;border-radius:26px;
@@ -3557,7 +3509,6 @@ body{
       .departments{padding:26px 0 8px;}
       .faq{padding:80px 0 30px;max-width:760px;}
       .rp-stat-n{font-size:20px;}
-      .dept-title-row { flex-wrap: wrap; }
       .sc-head{font-size:15px;}
     }
     @media (min-width: 1024px){
@@ -3990,7 +3941,6 @@ body{
     .icon-btn,
     .menu-btn,
     .csel-trigger,
-    .prog-pill,
     .badge{
       -webkit-touch-callout: none;
       -webkit-user-select: none;
@@ -4418,7 +4368,7 @@ body{
       font-weight: 700;
       letter-spacing: -0.015em;
       color: #0F172A;
-      margin: 0 0 8px 0;
+      margin: 0;
       line-height: 1.3;
       text-wrap: balance;
     }
@@ -4428,12 +4378,12 @@ body{
     .about-card-desc {
       font-size: clamp(14px, 0.2vw + 13.2px, 15px);
       font-weight: 500;
-      line-height: 1.62;
-      color: #64748B;
+      line-height: 1.68;
+      color: #1E293B;
       margin: 0;
     }
     [data-theme="dark"] .about-card-desc {
-      color: #94A3B8;
+      color: #CBD5E1;
     }
     .about-step-pill{
       display:inline-flex;align-items:center;width:fit-content;align-self:flex-start;
@@ -4533,10 +4483,10 @@ body{
     }
 
     /* Standard Laptop & Larger Screens (>= 1024px):
-       Form/Table on LEFT (50%), Let's talk on RIGHT (50%) */
+       Form/Table on LEFT (60%), Let's talk on RIGHT (40%) */
     @media (min-width: 1024px) {
       .contact-layout-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
         grid-template-areas: "form info";
         gap: 36px;
       }
@@ -8706,11 +8656,6 @@ main {
         <span class="hs-option-label">Send a message</span>
         <span class="hs-option-meta">Get in Touch</span>
       </a>
-      <!-- 3. Email us -->
-      <a href="mailto:hello@gradzz.app" class="hs-option-row" onclick="onHsSelect('email'); return false;">
-        <span class="hs-option-label">Email us</span>
-        <span class="hs-option-meta hs-mono">hello@gradzz.app</span>
-      </a>
     </div>
   </div>
 
@@ -8757,10 +8702,7 @@ main {
             Grad<span class="brand-zz">zz</span> started as a late-night side project because doing National University’s CGPA math by hand was genuinely not it.
           </h2>
           <p class="about-origin-p">
-            Calculating grades across four years and ten distinct grade bands manually is tedious and error-prone. We built a universal CGPA calculator that actually gets it right, and actually looks like something made in 2026.
-          </p>
-          <p class="about-origin-p">
-            Both Year-wise (up to 4 years) and Semester-wise (up to 12 semesters) systems are supported in one universal workspace. Everything is grade-weighted and calculated live as you type - no sign-up, no spreadsheet, no cap.
+            Both Year-wise (1–4 years) and Semester-wise (1–12 semesters) systems are supported across ten grade bands in one clean workspace. Everything is grade-weighted and calculated live as you type - no sign-up, no spreadsheet.
           </p>
           <div class="about-disclaimer-box">
             <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -8780,25 +8722,28 @@ main {
           <!-- Stat 1: 2 Modes -->
           <div class="smooth-card about-stat-card">
             <span class="card-watermark">MODE</span>
-            <div style="position:relative;z-index:10;">
+            <div style="position:relative;z-index:10;display:flex;flex-direction:column;gap:12px;">
+              <span class="about-step-pill">MODES · 02</span>
               <h3 class="about-card-title">2 universal modes</h3>
               <p class="about-card-desc">Year-wise (1–4 Years) and Semester-wise (1–12 Semesters) - works for any NU program or department.</p>
             </div>
           </div>
 
-          <!-- Stat 2: Universal -->
+          <!-- Stat 2: All Programs -->
           <div class="smooth-card about-stat-card">
             <span class="card-watermark">UNIV</span>
-            <div style="position:relative;z-index:10;">
-              <h3 class="about-card-title">100% universal</h3>
-              <p class="about-card-desc">Works for any subject or credit structure with custom course rows.</p>
+            <div style="position:relative;z-index:10;display:flex;flex-direction:column;gap:12px;">
+              <span class="about-step-pill">SCOPE · ALL</span>
+              <h3 class="about-card-title">All NU programs</h3>
+              <p class="about-card-desc">Honours, Degree Pass, Masters &amp; Professional - customize courses and credits freely.</p>
             </div>
           </div>
 
           <!-- Stat 3: 0 Sign-ups -->
           <div class="smooth-card about-stat-card">
             <span class="card-watermark">FREE</span>
-            <div style="position:relative;z-index:10;">
+            <div style="position:relative;z-index:10;display:flex;flex-direction:column;gap:12px;">
+              <span class="about-step-pill">ACCESS · FREE</span>
               <h3 class="about-card-title">0 sign-ups</h3>
               <p class="about-card-desc">No account, no email, no password. Your grades never leave your browser.</p>
             </div>
@@ -8815,8 +8760,8 @@ main {
             <span class="card-watermark">01</span>
             <div style="position:relative;z-index:10;display:flex;flex-direction:column;gap:12px;">
               <span class="about-step-pill">STEP · 01</span>
-              <h3 class="about-card-title" style="font-size:20px;">Pick your program</h3>
-              <p class="about-card-desc">Choose your program from the home grid to open the universal grade calculator.</p>
+              <h3 class="about-card-title">Pick your mode</h3>
+              <p class="about-card-desc">Choose Year-wise or Semester-wise on the home page to open the universal calculator.</p>
             </div>
           </div>
 
@@ -8825,8 +8770,8 @@ main {
             <span class="card-watermark">02</span>
             <div style="position:relative;z-index:10;display:flex;flex-direction:column;gap:12px;">
               <span class="about-step-pill">STEP · 02</span>
-              <h3 class="about-card-title" style="font-size:20px;">Enter your grades</h3>
-              <p class="about-card-desc">Type in the letter grade for each course - everything saves automatically as you go.</p>
+              <h3 class="about-card-title">Enter credits &amp; grades</h3>
+              <p class="about-card-desc">Enter each course's credit and letter grade, and add rows, years, or semesters as needed - everything saves as you go.</p>
             </div>
           </div>
 
@@ -8835,8 +8780,8 @@ main {
             <span class="card-watermark">03</span>
             <div style="position:relative;z-index:10;display:flex;flex-direction:column;gap:12px;">
               <span class="about-step-pill">STEP · 03</span>
-              <h3 class="about-card-title" style="font-size:20px;">Get your CGPA instantly</h3>
-              <p class="about-card-desc">See your year-by-year GPA and running CGPA update live, no calculator or spreadsheet needed.</p>
+              <h3 class="about-card-title">Export &amp; share instantly</h3>
+              <p class="about-card-desc">Watch your term GPA and Overall CGPA update live, then export a PDF marksheet or Share Card PNG.</p>
             </div>
           </div>
         </div>
@@ -8874,85 +8819,8 @@ main {
           <div class="contact-info-header">
             <h2 class="contact-info-title">Let’s talk</h2>
             <p class="contact-info-desc">
-              Whether it’s a grading discrepancy, a feature idea, or feedback to improve your experience - we’re all ears. Grad<span class="brand-zz">zz</span> is an independent student project, and every submission is personally reviewed by our team.
+              Whether it’s a grading discrepancy, a feature idea, or feedback to improve your experience - we’re all ears. Grad<span class="brand-zz">zz</span> is an independent student project, and every submission is personally reviewed.
             </p>
-          </div>
-
-          <div class="contact-find-tag">// find us online</div>
-
-          <div class="contact-items-list">
-            <!-- 1. Email -->
-            <a href="mailto:hello@gradzz.app" class="contact-item-row" title="Send email to hello@gradzz.app">
-              <div class="contact-item-icon-box" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                  <polyline points="22,6 12,13 2,6"/>
-                </svg>
-              </div>
-              <div class="contact-item-content">
-                <span class="contact-item-label contact-email-val">hello@gradzz.app</span>
-                <div class="contact-item-reply-badge">
-                  <span class="contact-item-reply-dot"></span>
-                  <span>Usually replies within 2-3 days</span>
-                </div>
-              </div>
-              <svg class="contact-item-wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-              </svg>
-            </a>
-
-            <!-- 2. GitHub Community -->
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="contact-item-row" title="Visit GitHub Repository">
-              <div class="contact-item-icon-box" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-              </div>
-              <div class="contact-item-content">
-                <span class="contact-item-label">GitHub Community</span>
-                <span class="contact-item-value">Report bugs &amp; suggest features</span>
-              </div>
-              <svg class="contact-item-wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-              </svg>
-            </a>
-
-            <!-- 3. Social Channels -->
-            <div class="contact-item-row">
-              <div class="contact-item-icon-box" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"/>
-                  <line x1="2" y1="12" x2="22" y2="12"/>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"/>
-                </svg>
-              </div>
-              <div class="contact-item-content">
-                <span class="contact-item-label">Social Channels</span>
-                <span class="contact-item-value">Follow for updates</span>
-              </div>
-              <svg class="contact-item-wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="2" y1="12" x2="22" y2="12"/>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"/>
-              </svg>
-            </div>
-
-            <!-- 4. Direct Support -->
-            <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" class="contact-item-row" title="Connect on WhatsApp">
-              <div class="contact-item-icon-box" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M17.472 14.382c-.301-.15-1.782-.879-2.057-.98-.276-.1-.476-.15-.677.15-.2.301-.776.98-.952 1.18-.175.201-.351.226-.652.075-.301-.15-1.272-.469-2.424-1.496-.895-.798-1.5-1.784-1.675-2.085-.175-.301-.019-.464.132-.614.135-.135.301-.351.451-.527.151-.175.2-.301.301-.501.101-.2.05-.376-.025-.526-.075-.15-.677-1.633-.927-2.235-.243-.587-.49-.507-.676-.517-.175-.008-.376-.01-.577-.01-.201 0-.527.075-.802.376-.276.301-1.053 1.029-1.053 2.508 0 1.48 1.078 2.909 1.229 3.11.15.201 2.122 3.24 5.141 4.544.718.31 1.278.496 1.716.635.722.23 1.378.197 1.898.12.579-.087 1.782-.728 2.032-1.431.251-.703.251-1.305.176-1.43-.075-.127-.276-.202-.577-.353zm-5.426 7.425c-2.015 0-3.989-.54-5.719-1.564l-.41-.243-4.249 1.114 1.134-4.143-.268-.426a11.666 11.666 0 01-1.788-6.262c0-6.467 5.263-11.73 11.734-11.73 3.133 0 6.079 1.22 8.295 3.437 2.217 2.218 3.436 5.165 3.435 8.298 0 6.468-5.263 11.731-11.733 11.731z"/>
-                </svg>
-              </div>
-              <div class="contact-item-content">
-                <span class="contact-item-label">Direct Support</span>
-                <span class="contact-item-value">WhatsApp Community</span>
-              </div>
-              <svg class="contact-item-wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M17.472 14.382c-.301-.15-1.782-.879-2.057-.98-.276-.1-.476-.15-.677.15-.2.301-.776.98-.952 1.18-.175.201-.351.226-.652.075-.301-.15-1.272-.469-2.424-1.496-.895-.798-1.5-1.784-1.675-2.085-.175-.301-.019-.464.132-.614.135-.135.301-.351.451-.527.151-.175.2-.301.301-.501.101-.2.05-.376-.025-.526-.075-.15-.677-1.633-.927-2.235-.243-.587-.49-.507-.676-.517-.175-.008-.376-.01-.577-.01-.201 0-.527.075-.802.376-.276.301-1.053 1.029-1.053 2.508 0 1.48 1.078 2.909 1.229 3.11.15.201 2.122 3.24 5.141 4.544.718.31 1.278.496 1.716.635.722.23 1.378.197 1.898.12.579-.087 1.782-.728 2.032-1.431.251-.703.251-1.305.176-1.43-.075-.127-.276-.202-.577-.353zm-5.426 7.425c-2.015 0-3.989-.54-5.719-1.564l-.41-.243-4.249 1.114 1.134-4.143-.268-.426a11.666 11.666 0 01-1.788-6.262c0-6.467 5.263-11.73 11.734-11.73 3.133 0 6.079 1.22 8.295 3.437 2.217 2.218 3.436 5.165 3.435 8.298 0 6.468-5.263 11.731-11.733 11.731z"/>
-              </svg>
-            </a>
           </div>
         </div>
 
@@ -8975,7 +8843,7 @@ main {
                 <div class="cf-select-wrap">
                   <select id="cfType" required class="cf-input">
                     <option value="">Select a topic</option>
-                    <option value="suggestion">Suggest a program</option>
+                    <option value="suggestion">Suggest an improvement</option>
                     <option value="bug">Report an issue</option>
                     <option value="feature">Request a feature</option>
                     <option value="question">Ask a question</option>
@@ -9051,46 +8919,7 @@ main {
         </div>
       </div>
 
-      <!-- Bottom 3 Support Cards (Exact Order & Watermarks Matching Draft) -->
-      <div class="contact-bottom-cards">
-        <!-- 1. Suggest a program -->
-        <div class="bottom-card" onclick="selectContactTopic('suggestion')" role="button" tabindex="0">
-          <div class="support-card-body">
-            <h3 class="support-card-title">Suggest a program</h3>
-            <p class="support-card-desc">Studying something that isn't listed yet, like Political Science or Sociology? Let us know and we'll prioritize it.</p>
-          </div>
-          <svg class="support-card-wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-          </svg>
-        </div>
-
-        <!-- 2. Report an issue -->
-        <div class="bottom-card" onclick="selectContactTopic('bug')" role="button" tabindex="0">
-          <div class="support-card-body">
-            <h3 class="support-card-title">Report an issue</h3>
-            <p class="support-card-desc">Something look off in the grade table or GPA calculation? Tell us your program and issue, and we'll investigate.</p>
-          </div>
-          <svg class="support-card-wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-            <line x1="12" y1="9" x2="12" y2="13"/>
-            <line x1="12" y1="17" x2="12.01" y2="17"/>
-          </svg>
-        </div>
-
-        <!-- 3. Request a feature -->
-        <div class="bottom-card" onclick="selectContactTopic('feature')" role="button" tabindex="0">
-          <div class="support-card-body">
-            <h3 class="support-card-title">Request a feature</h3>
-            <p class="support-card-desc">Want a new calculation option, export improvement, or something else entirely? Tell us what would make results day easier.</p>
-          </div>
-          <svg class="support-card-wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4L12 2z"/>
-            <path d="M19 19l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z"/>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Back to programs -->
+      <!-- Back to Home -->
       <div class="back-row">
         <button type="button" class="btn btn-ghost btn-icon" onclick="showView('home')"><span class="ico-bubble"><svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0l6-6m-6 6l6 6"/></svg></span><span>Back to Home</span></button>
       </div>
@@ -9137,10 +8966,10 @@ main {
             Zero Server Storage
           </div>
           <p class="legal-card-p" style="font-weight:700;">
-            Grad<span class="brand-zz">zz</span> doesn’t ask for an account, an email, or a password - so there’s nothing to leak in the first place. The grades you enter are saved only in your own browser’s session storage, on your own device, for as long as that browser tab stays open.
+            Grad<span class="brand-zz">zz</span> requires no account, email, or password. Every grade and calculation stays strictly inside your own browser’s session storage on your device.
           </p>
           <p class="legal-card-p">
-            Nothing you type into the calculator is sent to a server, sold, or shared with anyone, including us. Closing the tab, or hitting the "Reset" button on a marksheet, clears that saved data for good.
+            Nothing you enter in the calculator is sent to a server, sold, or shared. Closing the tab or clicking "Reset" clears that saved data permanently.
           </p>
         </div>
       </div>
@@ -9152,82 +8981,27 @@ main {
           <span class="legal-badge">01 · Zero Data Retention</span>
           <h2 class="legal-card-title">What We Don't Collect</h2>
           <p class="legal-card-p">
-            No accounts, no email addresses, no phone numbers, no passwords. We don’t run ad trackers, don’t build user profiles, and don’t sell or share data with advertisers - there simply isn’t any data to sell.
-          </p>
-          <p class="legal-card-p">
-            If you email us or message us through the <a href="#" onclick="showView('contact');return false;" class="legal-link">Contact page</a>, we only use that information to reply to your inquiry - never for unsolicited marketing, and never passed on to third parties.
+            No user profiles, no ad trackers, and no third-party analytics scripts. If you send us a message through the <a href="#" onclick="showView('contact');return false;" class="legal-link">Contact page</a>, we only use it to respond to your inquiry - never for marketing or sharing.
           </p>
         </div>
       </div>
 
-      <!-- Section 2: How Session Storage Works -->
+      <!-- Section 2: Session Storage & Hosting Logs -->
       <div class="legal-card">
         <span class="legal-card-wm">02</span>
         <div class="legal-card-content">
-          <span class="legal-badge">02 · Client-Side Storage</span>
-          <h2 class="legal-card-title">How Session Storage Works</h2>
+          <span class="legal-badge">02 · Storage &amp; Logs</span>
+          <h2 class="legal-card-title">Session Storage &amp; Hosting Logs</h2>
           <p class="legal-card-p">
-            Your grades are stored using your browser's built-in session storage, tied strictly to that specific tab. They are not synced to any cloud database, so they won't automatically follow you to another phone, laptop, browser, or even a newly opened tab.
+            Session storage is tied to your active browser tab only and does not sync across devices or tabs. Download your PDF marksheet or Share Card PNG before closing your tab.
           </p>
           <p class="legal-card-p">
-            Closing the tab, using private/incognito mode, or hitting the "Reset" button on a marksheet permanently erases that saved data - we have no server copy to restore it from. Make sure to download your result as a verified PDF transcript before closing your tab.
-          </p>
-        </div>
-      </div>
-
-      <!-- Section 3: Cookies & Analytics -->
-      <div class="legal-card">
-        <span class="legal-card-wm">03</span>
-        <div class="legal-card-content">
-          <span class="legal-badge">03 · Infrastructure &amp; Logs</span>
-          <h2 class="legal-card-title">Cookies &amp; Analytics</h2>
-          <p class="legal-card-p">
-            Grad<span class="brand-zz">zz</span> does not use tracking cookies or intrusive third-party analytics scripts. Like most static websites, our hosting infrastructure may automatically register basic technical server logs (such as request timestamps and general traffic volume) for security, DDoS prevention, and uptime diagnostics.
-          </p>
-          <p class="legal-card-p">
-            These network logs never contain your grades, student information, or any personal identifiers.
+            Like most static websites, our hosting infrastructure may log basic network metadata (such as request timestamps) for security and uptime diagnostics - never your grades or student details.
           </p>
         </div>
       </div>
 
-      <!-- Section 4: Third-Party Links -->
-      <div class="legal-card">
-        <span class="legal-card-wm">04</span>
-        <div class="legal-card-content">
-          <span class="legal-badge">04 · Outbound Destinations</span>
-          <h2 class="legal-card-title">Third-Party Links</h2>
-          <p class="legal-card-p">
-            Occasional links (such as social links or contact emails) point outside Grad<span class="brand-zz">zz</span>. We are not responsible for the privacy policies or practices of external services you access through those destinations - please review their respective terms independently.
-          </p>
-        </div>
-      </div>
-
-      <!-- Section 5: Target Audience -->
-      <div class="legal-card">
-        <span class="legal-card-wm">05</span>
-        <div class="legal-card-content">
-          <span class="legal-badge">05 · Scope &amp; Audience</span>
-          <h2 class="legal-card-title">Target Audience</h2>
-          <p class="legal-card-p">
-            Grad<span class="brand-zz">zz</span> is built specifically for current and prospective National University Bangladesh students, generally of adult university age. It is not engineered or marketed for children under 13, and we do not knowingly gather any data from them.
-          </p>
-        </div>
-      </div>
-
-      <!-- Section 6: Policy Updates -->
-      <div class="legal-card">
-        <span class="legal-card-wm">06</span>
-        <div class="legal-card-content">
-          <span class="legal-badge">06 · Revisions</span>
-          <h2 class="legal-card-title">Policy Updates</h2>
-          <p class="legal-card-p">
-            Grad<span class="brand-zz">zz</span> is an independent, non-commercial student project. This privacy statement may be updated as the platform adds new features; check back here anytime for the latest revision. Have questions? Reach out directly on the <a href="#" onclick="showView('contact');return false;" class="legal-link">Contact page</a>.
-          </p>
-        </div>
-      </div>
-
-      <!-- Back to programs Button -->
-            <!-- Back to programs -->
+      <!-- Back to Home -->
       <div class="back-row">
         <button type="button" class="btn btn-ghost btn-icon" onclick="showView('home')"><span class="ico-bubble"><svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0l6-6m-6 6l6 6"/></svg></span><span>Back to Home</span></button>
       </div>
@@ -9265,67 +9039,27 @@ main {
           <span class="legal-badge">01 · Advisory Notice</span>
           <h2 class="legal-card-title">Not an Official Record</h2>
           <p class="legal-card-p">
-            The CGPA calculator is provided for informational and convenience purposes only. While we do our best to keep grading scales and credit calculations accurate, Grad<span class="brand-zz">zz</span> is not an official record and should never replace your official transcript or result sheet issued by the university.
-          </p>
-          <p class="legal-card-p">
-            Use Grad<span class="brand-zz">zz</span> as a helpful estimate, not a guarantee - always confirm your final CGPA against official university documents before relying on it for academic admissions, scholarships, or employment applications.
+            Grad<span class="brand-zz">zz</span> is provided for informational and convenience purposes only. Always confirm your final GPA/CGPA against your official National University transcript or marksheet before relying on it for admissions, scholarships, or employment.
           </p>
         </div>
       </div>
 
-      <!-- Section 2: Acceptable Use -->
+      <!-- Section 2: Acceptable Use & Liability -->
       <div class="legal-card">
         <span class="legal-card-wm">02</span>
         <div class="legal-card-content">
-          <span class="legal-badge">02 · Fair Conduct</span>
-          <h2 class="legal-card-title">Acceptable Use Policy</h2>
+          <span class="legal-badge">02 · Conduct &amp; Liability</span>
+          <h2 class="legal-card-title">Acceptable Use &amp; Liability</h2>
           <p class="legal-card-p">
-            Grad<span class="brand-zz">zz</span> is free to use for its intended purpose: computing and estimating your academic GPA/CGPA. Please do not attempt to scrape, mass-download, reverse-engineer for commercial resale, or otherwise disrupt the service for other students.
+            Use Grad<span class="brand-zz">zz</span> freely for personal GPA/CGPA calculation and exports. Do not scrape, disrupt the service, or use generated exports to submit falsified academic records.
           </p>
           <p class="legal-card-p">
-            Do not use Grad<span class="brand-zz">zz</span> to generate or submit falsified academic records to the university, institutions, or any third parties.
-          </p>
-        </div>
-      </div>
-
-      <!-- Section 3: Availability -->
-      <div class="legal-card">
-        <span class="legal-card-wm">03</span>
-        <div class="legal-card-content">
-          <span class="legal-badge">03 · Platform Status</span>
-          <h2 class="legal-card-title">Uptime &amp; Availability</h2>
-          <p class="legal-card-p">
-            Grad<span class="brand-zz">zz</span> is an independently maintained student initiative - not a commercial enterprise with enterprise SLA guarantees. The platform may occasionally experience latency, undergo temporary maintenance downtime, or update course structures without prior notice.
+            This tool is provided "as is" without warranties of any kind. Grad<span class="brand-zz">zz</span> and its student developers are not liable for any decisions or outcomes based on estimates displayed here. Questions? Reach out via the <a href="#" onclick="showView('contact');return false;" class="legal-link">Contact page</a>.
           </p>
         </div>
       </div>
 
-      <!-- Section 4: Limitation of Liability -->
-      <div class="legal-card">
-        <span class="legal-card-wm">04</span>
-        <div class="legal-card-content">
-          <span class="legal-badge">04 · Liability</span>
-          <h2 class="legal-card-title">Limitation of Liability</h2>
-          <p class="legal-card-p">
-            By using this tool, you acknowledge that it is provided strictly "as is," without warranties of any kind, whether express or implied. To the fullest extent permitted by law, Grad<span class="brand-zz">zz</span> and its student developers cannot be held liable for any decisions, admissions outcomes, or losses incurred based on estimates displayed here.
-          </p>
-        </div>
-      </div>
-
-      <!-- Section 5: Changes to Terms -->
-      <div class="legal-card">
-        <span class="legal-card-wm">05</span>
-        <div class="legal-card-content">
-          <span class="legal-badge">05 · Amendments</span>
-          <h2 class="legal-card-title">Revisions &amp; Inquiries</h2>
-          <p class="legal-card-p">
-            These terms may be refined as Grad<span class="brand-zz">zz</span> expands its features. The latest version will always remain accessible on this page. Spotted an error or have questions? Let us know directly through the <a href="#" onclick="showView('contact');return false;" class="legal-link">Contact page</a>.
-          </p>
-        </div>
-      </div>
-
-      <!-- Back to programs Action Button -->
-            <!-- Back to programs -->
+      <!-- Back to Home -->
       <div class="back-row">
         <button type="button" class="btn btn-ghost btn-icon" onclick="showView('home')"><span class="ico-bubble"><svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0l6-6m-6 6l6 6"/></svg></span><span>Back to Home</span></button>
       </div>
@@ -9393,14 +9127,6 @@ main {
       </div>
     </div>
 
-
-    <div class="dept-header-wrap">
-      <div class="dept-title-row">
-        <div class="dept-eyebrow">
-          <span class="prog-pill dept-session-badge ac-2024" id="gradingDeptSession">Year-wise</span>
-        </div>
-      </div>
-    </div>
 
     <div id="subjectPanel" class="subject-stack"></div>
     <div class="unit-add-bar" id="unitAddBar">
@@ -10029,15 +9755,6 @@ main {
   };
   function unitFullLabel(key, n){ return `${UNIT_ORDINAL_WORD[n] || n+'th'} ${unitWord(key)}`; }
 
-  function updateGradingHeader(deptName, prog){
-    const sessEl = document.getElementById('gradingDeptSession');
-    const isSem = activeSyllabus === 'semester';
-    if(sessEl) {
-      sessEl.textContent = isSem ? 'Semester-wise' : 'Year-wise';
-      sessEl.className = 'prog-pill dept-session-badge ' + (isSem ? 'ac-pass' : 'ac-2024');
-    }
-  }
-
   function pdfFileNamePrefix(includeYear){
     const modeLabel = activeSyllabus === 'semester' ? 'Semester' : 'Year';
     const yearPart = includeYear
@@ -10157,14 +9874,12 @@ main {
     ['How is my National University CGPA actually calculated?', () => faqCgpaFormulaHtml(), 'General'],
     ['What\'s the National University grading scale?', () => faqGradingScaleHtml(), 'General'],
     ['How are degree classes (First Class, Second Class, Third Class) determined?', () => faqClassDeterminationHtml(), 'General'],
-    ['Is Grad<span class="brand-zz">zz</span> free to use?', 'Completely - no accounts, no subscriptions, and no paywalls. It is an independent project built by students, for students.', 'General'],
-    ['How accurate is this compared to my official result?', '100% mathematically exact to the official National University formula. If your input grades match your marksheet, your CGPA will match identically.', 'General'],
-    ['Which systems are supported?', 'Both Year-wise (1–4 years) and Semester-wise (1–12 semesters) - covering Honours, Degree Pass, Masters, Preliminary, and Professional programs.', 'Modes & Coverage'],
-    ['Do I need to select a specific subject or department?', 'No - Grad<span class="brand-zz">zz</span> is 100% universal. Choose Year-wise or Semester-wise, enter your course credits and grades, and your GPA/CGPA updates live.', 'Modes & Coverage'],
-    ['Can I calculate my CGPA across multiple years or semesters at once?', 'Yes - click <strong>+ Add Year</strong> (up to 4 years) or <strong>+ Add Semester</strong> (up to 12 semesters) to stack your terms and view your live Overall CGPA, download PDFs, or export a Share Card.', 'Modes & Coverage'],
-    ['Does this save my progress?', 'Yes, for as long as your browser tab stays open - grades save live in local session memory. Download your transcript before closing.', 'Data & Privacy'],
-    ['Is my data stored on a server somewhere?', 'No. Everything runs strictly inside your device\'s browser memory. Nothing you enter ever leaves your device.', 'Data & Privacy'],
-    ['Does Grad<span class="brand-zz">zz</span> work on mobile?', 'Yes, it is designed mobile-first with high-contrast tactile cards optimized for phones.', 'Using Grad<span class="brand-zz">zz</span>'],
+    ['How accurate is this compared to my official result?', '100% mathematically exact to the official National University formula. If your input credits and grades match your marksheet, your CGPA will match identically.', 'General'],
+    ['Which programs and systems are supported?', 'Grad<span class="brand-zz">zz</span> is 100% universal with both Year-wise (1–4 years) and Semester-wise (1–12 semesters) modes - covering Honours, Degree Pass, Masters, Preliminary, and Professional programs without needing to pick a department.', 'Modes & Coverage'],
+    ['Can I calculate my CGPA across multiple years or semesters at once?', 'Yes - click <strong>+ Add Year</strong> (up to 4 years) or <strong>+ Add Semester</strong> (up to 12 semesters) to stack your terms and view your live Overall CGPA.', 'Modes & Coverage'],
+    ['What can I export from the Result Hub?', 'You can export a high-resolution Share Card PNG (for Overall or any individual Year/Semester) or download a formatted PDF marksheet / full Overall Transcript.', 'Using Grad<span class="brand-zz">zz</span>'],
+    ['Does this save my progress or store data on a server?', 'Grades save live in your browser tab\'s local session storage and never leave your device. Closing the tab or clicking Reset clears them, so export your PDF or Share Card before closing.', 'Data & Privacy'],
+    ['Is Grad<span class="brand-zz">zz</span> free and mobile-friendly?', 'Completely free with no accounts or paywalls, and designed mobile-first for phones, tablets, and desktops.', 'Using Grad<span class="brand-zz">zz</span>'],
   ];
 
   let activeSyllabus = 'year';
@@ -10379,9 +10094,6 @@ main {
     } else if(type === 'contact'){
       closeMobileMenu();
       showView('contact');
-    } else if(type === 'email'){
-      closeMobileMenu();
-      window.location.href = 'mailto:hello@gradzz.app';
     }
   }
 
@@ -11750,8 +11462,6 @@ let activeModalLocks = 0;
     if(s.year) currentYear = s.year;
 
     if(id === 'grading'){
-      const prog = PROGRAMS.find(p=>p.key===activeSyllabus);
-      updateGradingHeader(currentDept, prog);
       renderYearStatTiles();
       renderYearPills();
       renderYear();
@@ -11835,13 +11545,11 @@ let activeModalLocks = 0;
     hasUserEverInteracted = false;
     if (celebrationDebounceTimer) clearTimeout(celebrationDebounceTimer);
     currentDept = deptName; currentYear = 1;
-    const prog = PROGRAMS.find(p=>p.key===activeSyllabus);
     const gv = document.getElementById('view-grading');
     if (gv) {
       gv.classList.toggle('grading-mode-semester', activeSyllabus === 'semester');
       gv.classList.toggle('grading-mode-year', activeSyllabus !== 'semester');
     }
-    updateGradingHeader(deptName, prog);
     renderYearStatTiles();
     renderYearPills();
     showView('grading');
@@ -13115,7 +12823,7 @@ let activeModalLocks = 0;
         if (ratingOutput) ratingOutput.textContent = 'Select a rating';
         stars.forEach(s => s.classList.remove('active'));
       } catch (err) {
-        status.textContent = 'Failed to send. Please email hello@gradzz.app directly.';
+        status.textContent = 'Failed to send. Please try again later.';
         status.className = 'error';
       } finally {
         if (submitBtn) submitBtn.disabled = false;
@@ -13668,7 +13376,7 @@ window.CustomSelect = { init: build, refresh };
               <text id="scCardInstLabel" x="516" y="1800" font-weight="600" font-size="32" fill="#526176">Institution</text>
               <text id="scCardInstitution" x="1276" y="1800" text-anchor="end" font-family="'Playfair Display',Georgia,serif" font-weight="700" font-size="48" letter-spacing="-0.5">National University</text>
               <path d="M516 1905H1276" stroke="#14242c" stroke-width="2.5" opacity="0.22"/>
-              <text x="516" y="1985" font-weight="700" font-size="34" letter-spacing="-0.3">gradzz.app</text>
+              <text x="516" y="1985" font-weight="700" font-size="34" letter-spacing="-0.3">Gradzz</text>
               <text id="scCardFooterNote" x="1276" y="1985" text-anchor="end" font-family="'Playfair Display',Georgia,serif" font-style="italic" font-weight="700" font-size="34" fill="#526176">Academic Result Card</text>
             </g>
 
