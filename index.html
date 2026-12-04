@@ -1698,24 +1698,6 @@ body{
     .hero-sub-line{white-space:normal;display:inline;}
     .hero-sub-line + .hero-sub-line{margin-left:.3em;}
     .hero-cta{display:inline-flex;}
-    .i18n-swap{display:inline-block;}
-    p.i18n-swap{display:block;}
-    .i18n-swap.glitching{animation:i18nGlitch 1000ms steps(1,end);}
-    @keyframes i18nGlitch{
-      0%{transform:translate(0,0);filter:none;opacity:1;text-shadow:none;}
-      8%{transform:translate(-3px,1px) skewX(-3deg);filter:hue-rotate(40deg) saturate(2);opacity:.85;text-shadow:-2px 0 #F43F5E,2px 0 #FF6B6B;}
-      16%{transform:translate(3px,-1px) skewX(2deg);clip-path:inset(15% 0 55% 0);opacity:.7;}
-      24%{transform:translate(-2px,0);clip-path:inset(0 0 75% 0);opacity:.55;text-shadow:2px 0 #FF6B6B,-2px 0 #F43F5E;}
-      33%{transform:translate(2px,1px);clip-path:inset(55% 0 5% 0);opacity:.85;}
-      46%{transform:translate(-1px,-1px);clip-path:inset(0 0 0 0);opacity:.25;text-shadow:3px 0 #F43F5E,-3px 0 #FF6B6B;}
-      54%{transform:translate(1px,1px);opacity:.4;text-shadow:-3px 0 #FF6B6B,3px 0 #F43F5E;}
-      62%{transform:translate(-2px,-1px) skewX(1deg);clip-path:inset(35% 0 25% 0);opacity:.8;}
-      72%{transform:translate(2px,0);opacity:.6;text-shadow:-1px 0 #F43F5E,1px 0 #FF6B6B;}
-      82%{transform:translate(-1px,1px);clip-path:inset(0 0 0 0);opacity:.9;filter:hue-rotate(0deg) saturate(1);}
-      92%{transform:translate(1px,0);opacity:1;text-shadow:none;filter:none;}
-      100%{transform:translate(0,0);opacity:1;text-shadow:none;filter:none;}
-    }
-    @media (prefers-reduced-motion:reduce){.i18n-swap.glitching{animation:none;}}
 
     .section-eyebrow{ font-family:var(--mono);font-size:12px;font-weight:700;color:#64748B;letter-spacing:.08em;text-align:center;margin-bottom:10px; }
     [data-theme="dark"] .section-eyebrow{ font-family:var(--mono);font-size:12px;font-weight:700;color:#94A3B8;letter-spacing:.08em;text-align:center;margin-bottom:10px; }
@@ -1955,7 +1937,7 @@ body{
     }
     @media (min-width: 1440px) {
       .program-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
@@ -2924,7 +2906,8 @@ body{
     
 
     
-    .rp-stats{display:flex;align-items:center;flex:1;min-width:0;}
+    .rp-stats{display:flex;align-items:center;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;}
+    .rp-stats::-webkit-scrollbar{display:none;}
     .rp-stat{
       flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
       padding:0 8px;border-right:1px solid rgba(226,232,240,0.8);position:relative;
@@ -3026,6 +3009,13 @@ body{
     }
 
     /* Segmented Capsule Pill Container with Sliding Indicator */
+    .year-pills-row{
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: 100%;
+    }
     .year-pills{
       position: relative;
       display: inline-flex;
@@ -3038,6 +3028,66 @@ body{
       box-shadow: inset 0 1px 2px rgba(0,0,0,0.03);
       height: 40px;
       box-sizing: border-box;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .year-pills::-webkit-scrollbar{display:none;}
+    .unit-action-btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      background: rgba(248, 250, 252, 0.9);
+      color: #334155;
+      font-family: var(--disp);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .unit-action-btn:hover{
+      border-color: #64748B;
+      background: #FFFFFF;
+      color: #0F172A;
+    }
+    .unit-action-btn:disabled{
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .unit-remove-btn{
+      width: 36px;
+      padding: 0;
+      color: #E11D48;
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+    .unit-remove-btn:hover{
+      background: rgba(244, 63, 94, 0.08);
+      border-color: #E11D48;
+      color: #BE123C;
+    }
+    [data-theme="dark"] .unit-action-btn{
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #CBD5E1;
+    }
+    [data-theme="dark"] .unit-action-btn:hover{
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+    }
+    [data-theme="dark"] .unit-remove-btn{
+      color: #FB7185;
+      border-color: rgba(251, 113, 133, 0.35);
+    }
+    [data-theme="dark"] .unit-remove-btn:hover{
+      background: rgba(244, 63, 94, 0.16);
+      border-color: #FB7185;
     }
     [data-theme="dark"] .year-pills{
       background: rgba(255, 255, 255, 0.05);
@@ -8975,15 +9025,15 @@ main {
   <section id="view-home">
 
     <div class="hero">
-      <span class="term-chip"><span class="i18n-swap" data-en="// universal NU CGPA calculator" data-bn="// জাতীয় বিশ্ববিদ্যালয়ের ইউনিভার্সাল CGPA ক্যালকুলেটর">// universal NU CGPA calculator</span> <span class="cursor"></span></span>
-      <h1 class="hero-title"><span class="i18n-swap" data-en="Stop guessing your CGPA." data-bn="CGPA হিসাব নিয়ে স্ট্রেস?">Stop guessing your CGPA.</span><br><span class="g i18n-swap" style="font-size:0.7em;" data-en="We've already done the hard part." data-bn="চিল! হিসাবটা আমরা সামলে নিয়েছি।">We've already done the hard part.</span></h1>
-      <p class="hero-sub i18n-swap" data-en="<span class=&quot;hero-sub-line&quot;>The CGPA calculator National University students actually deserve.</span><span class=&quot;hero-sub-line&quot;>Accurate math, grade-weighted calculations, auto‑save,</span><span class=&quot;hero-sub-line&quot;>all in one place. Fast, easy, zero hassle.</span>" data-bn="জাতীয় বিশ্ববিদ্যালয়ের শিক্ষার্থীদের জন্য তৈরি স্মার্ট CGPA Calculator - নির্ভুল হিসাব, গ্রেড-ওয়েটেড ক্যালকুলেশন ও অটো‑সেভ সুবিধা, সব এক জায়গায়। দ্রুত,সহজ, একদম ঝামেলাহীন।"><span class="hero-sub-line">The CGPA calculator National University students actually deserve.</span><span class="hero-sub-line">Accurate math, grade-weighted calculations, auto‑save,</span><span class="hero-sub-line">all in one place. Fast, easy, zero hassle.</span></p>
-      <button type="button" class="btn btn-ghost btn-icon hero-cta" onclick="goSection('departments')"><span class="i18n-swap" data-en="Browse programs" data-bn="প্রোগ্রাম দেখুন">Browse programs</span><span class="ico-bubble"><svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0l-4-4m4 4l4-4"/></svg></span></button>
+      <span class="term-chip">// universal NU CGPA calculator <span class="cursor"></span></span>
+      <h1 class="hero-title">Stop guessing your CGPA.<br><span class="g" style="font-size:0.7em;">We've already done the hard part.</span></h1>
+      <p class="hero-sub"><span class="hero-sub-line">The CGPA calculator National University students actually deserve.</span><span class="hero-sub-line">Accurate math, grade-weighted calculations, auto‑save,</span><span class="hero-sub-line">all in one place. Fast, easy, zero hassle.</span></p>
+      <button type="button" class="btn btn-ghost btn-icon hero-cta" onclick="goSection('departments')"><span>Choose mode</span><span class="ico-bubble"><svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0l-4-4m4 4l4-4"/></svg></span></button>
     </div>
 
     <div class="departments" id="departments">
-      <div class="section-eyebrow">// browse programs</div>
-      <h2 class="section-title pick-program-title">Pick your program, we'll do the rest</h2>
+      <div class="section-eyebrow">// choose mode</div>
+      <h2 class="section-title pick-program-title">Pick your calculation mode, we'll do the rest</h2>
 
       <div class="program-grid" id="programGrid"></div>
     </div>
@@ -9652,10 +9702,13 @@ main {
     <div class="dept-header-wrap">
       <div class="dept-title-row">
         <div class="dept-eyebrow">
-          <span class="prog-pill dept-session-badge ac-2024" id="gradingDeptSession">4-Year</span>
-          <span class="dept-track-text" id="gradingDeptTrack">Bachelor Degree Honours</span>
+          <span class="prog-pill dept-session-badge ac-2024" id="gradingDeptSession">Year-wise</span>
         </div>
-        <div class="year-pills" id="yearPills"></div>
+        <div class="year-pills-row" id="yearPillsRow">
+          <div class="year-pills" id="yearPills"></div>
+          <button type="button" class="unit-action-btn" id="addUnitBtn" onclick="addUnit()">+ Add Year</button>
+          <button type="button" class="unit-action-btn unit-remove-btn" id="removeUnitBtn" onclick="removeLastUnit()" title="Remove last Year" aria-label="Remove last Year" style="display:none;">−</button>
+        </div>
       </div>
     </div>
 
@@ -9745,7 +9798,7 @@ main {
     </div>
 
     <div class="back-row grade-actions">
-      <button type="button" class="btn btn-ghost btn-icon" onclick="goSection('departments')"><span class="ico-bubble"><svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0l6-6m-6 6l6 6"/></svg></span><span>Back to programs</span></button>
+      <button type="button" class="btn btn-ghost btn-icon" onclick="showView('home')"><span class="ico-bubble"><svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0l6-6m-6 6l6 6"/></svg></span><span>Back to Home</span></button>
     </div>
   </section>
 
@@ -10294,70 +10347,57 @@ main {
   ];
 
   const PROGRAMS = [
-    {key:'honours', title:'Honours', displayTitle:'Bachelor Honours', code:'HON', tag:'', desc:'Calculate your Honours CGPA and year-wise GPA.', active:true},
-    {key:'pass', title:'Degree Pass', displayTitle:'Degree Pass', code:'DEG', tag:'', desc:'Calculate your Degree Pass CGPA and year-wise GPA.', active:true},
-    {key:'masters', title:'Masters', displayTitle:'Masters Final', code:'MAS', tag:'', desc:'Calculate your Masters Final GPA and result summary.', active:true},
-    {key:'prelim', title:'Preliminary to Masters', displayTitle:'Preliminary to Masters', code:'PRE', tag:'', desc:'Calculate your Preliminary to Masters GPA and CGPA.', active:true},
+    {key:'year', title:'Year-wise CGPA', displayTitle:'Year-wise CGPA', code:'YEAR', tag:'', desc:'Calculate year-wise GPA and overall CGPA.', active:true},
+    {key:'semester', title:'Semester-wise CGPA', displayTitle:'Semester-wise CGPA', code:'SEM', tag:'', desc:'Calculate semester-wise GPA and overall CGPA.', active:true},
   ];
 
-  const PROGRAM_YEARS = {
-    'honours':4,
-    'pass':3,
-    'masters':1,
-    'prelim':2,
-  };
-
+  const MAX_UNITS = 12;
+  function getUnitCount(key = activeSyllabus){
+    try{
+      const saved = parseInt(sessionStorage.getItem(`gradzz:unitCount:${key}`), 10);
+      if(saved >= 1 && saved <= MAX_UNITS) return saved;
+    }catch(e){}
+    return 1;
+  }
+  function setUnitCount(count, key = activeSyllabus){
+    const clamped = Math.max(1, Math.min(MAX_UNITS, count));
+    try{ sessionStorage.setItem(`gradzz:unitCount:${key}`, String(clamped)); }catch(e){}
+    return clamped;
+  }
 
   function semesterGroupsFor(){
     return null;
   }
 
-
-  const PROGRAM_HEADER_PREFIX = {
-    'honours':'Bachelor Degree (Honours)',
-    'pass':'Bachelor Degree (Pass)',
-    'masters':"Master's",
-    'prelim':"Preliminary to Master's",
-  };
-  const MASTERS_KEYS = ['masters'];
-  const PROGRAM_UNIT_WORD = {};
+  const MASTERS_KEYS = [];
+  const PROGRAM_UNIT_WORD = { year: 'Year', semester: 'Semester' };
   function unitWord(key){ return PROGRAM_UNIT_WORD[key] || 'Year'; }
-  const UNIT_ORDINAL_WORD = {1:'First', 2:'Second', 3:'Third', 4:'Fourth'};
+  const UNIT_ORDINAL_WORD = {
+    1:'First', 2:'Second', 3:'Third', 4:'Fourth',
+    5:'Fifth', 6:'Sixth', 7:'Seventh', 8:'Eighth',
+    9:'Ninth', 10:'Tenth', 11:'Eleventh', 12:'Twelfth'
+  };
   function unitFullLabel(key, n){ return `${UNIT_ORDINAL_WORD[n] || n+'th'} ${unitWord(key)}`; }
 
   function displayProgramTitle(title){
-    if(title === 'Honours') return 'Bachelor Degree Honours';
-    if(title === 'Degree Pass') return 'Bachelor Degree Pass';
-    return title;
-  }
-
-  function getProgramTrackText(key){
-    let name = 'Bachelor Degree Honours';
-    if(key && key.startsWith('pass')) name = 'Bachelor Degree Pass';
-    else if(key && key.startsWith('masters')) name = "Master's Degree";
-    else if(key && key.startsWith('prelim')) name = "Preliminary to Master's";
-    return name;
+    return title || 'Universal CGPA';
   }
 
   function updateGradingHeader(deptName, prog){
     const sessEl = document.getElementById('gradingDeptSession');
-    const trackEl = document.getElementById('gradingDeptTrack');
+    const isSem = activeSyllabus === 'semester';
     if(sessEl) {
-      sessEl.textContent = prog ? (SESSION_SHORT[prog.key] || '4-Year') : '4-Year';
-      sessEl.className = 'prog-pill dept-session-badge ' + (prog ? glassPillClassFor(prog.key) : 'ac-2024');
+      sessEl.textContent = isSem ? 'Semester-wise' : 'Year-wise';
+      sessEl.className = 'prog-pill dept-session-badge ' + (isSem ? 'ac-pass' : 'ac-2024');
     }
-    if(trackEl) trackEl.textContent = prog ? getProgramTrackText(prog.key) : 'Bachelor Degree Honours';
   }
 
   function pdfFileNamePrefix(includeYear){
-    const prog = PROGRAMS.find(p=>p.key===activeSyllabus);
-    const isMasters = MASTERS_KEYS.includes(activeSyllabus);
-    const totalYears = PROGRAM_YEARS[activeSyllabus] || 1;
-    const progLabel = isMasters ? 'Masters_Final' : (prog ? prog.title.replace(/\s+/g,'_') : 'Program');
-    const yearPart = (includeYear && !isMasters && totalYears > 1)
+    const modeLabel = activeSyllabus === 'semester' ? 'Semester' : 'Year';
+    const yearPart = includeYear
       ? `_${(YEAR_NUM_LABEL[currentYear] || currentYear+'th')}_${unitWord(activeSyllabus)}`
       : '';
-    return `Gradzz_${progLabel}${yearPart}`;
+    return `Gradzz_${modeLabel}${yearPart}`;
   }
 
   function pdfIdSuffix(roll, reg){
@@ -10368,21 +10408,11 @@ main {
   }
 
   function buildExamHeaderLine(mode, examYear){
-    const prog = PROGRAMS.find(p=>p.key===activeSyllabus);
-    const totalYears = PROGRAM_YEARS[activeSyllabus] || 1;
-    const progPrefix = PROGRAM_HEADER_PREFIX[activeSyllabus] || (prog ? prog.title : 'Examination');
     const year = examYear || '-';
-    const isMasters = MASTERS_KEYS.includes(activeSyllabus);
-    let middle;
-    if(isMasters){
-      middle = 'Final Examination';
-    } else if(mode === 'transcript'){
-      middle = 'Examination';
-    } else {
-      const yearOrdinal = totalYears > 1 ? (YEAR_NUM_LABEL[currentYear] || currentYear+'th') + ' ' + unitWord(activeSyllabus) + ' ' : '';
-      middle = `${yearOrdinal}Examination`;
+    if(mode === 'transcript'){
+      return `Academic Transcript - ${year}`;
     }
-    return `${progPrefix} ${middle} - ${year}`;
+    return `${unitFullLabel(activeSyllabus, currentYear)} Examination - ${year}`;
   }
 
 
@@ -10491,8 +10521,8 @@ main {
     ['Does Grad<span class="brand-zz">zz</span> work on mobile?', 'Yes, it is designed mobile-first with high-contrast tactile cards optimized for phones.', 'Using Grad<span class="brand-zz">zz</span>'],
   ];
 
-  let activeSyllabus = 'honours';
-  let currentDept = 'Accounting';
+  let activeSyllabus = 'year';
+  let currentDept = 'Year-wise CGPA';
   let currentYear = 1;
 
   function renderPrograms(){
@@ -10529,7 +10559,7 @@ main {
         </div>
         <div class="pc-footer">
           <span class="pc-action">
-            <span>Browse Program</span>
+            <span>Open Calculator</span>
             <span class="pc-arrow">→</span>
           </span>
         </div>
@@ -10537,10 +10567,10 @@ main {
     }).join('');
   }
 
-  const SESSION_SHORT = {'honours':'4-Year','pass':'3-Year','masters':'1-Year','prelim':'2-Year'};
+  const SESSION_SHORT = {'year':'Year-wise','semester':'Semester-wise'};
   function glassPillClassFor(key){
-    if(key === 'honours' || key === 'masters') return 'ac-2024';
-    return 'ac-pass';
+    if(key === 'semester') return 'ac-pass';
+    return 'ac-2024';
   }
 
   function deptAbbrev(name){
@@ -11168,7 +11198,7 @@ let activeModalLocks = 0;
     const titleEl = document.getElementById('siModalTitle');
     const btnText = document.getElementById('siDownloadBtnText');
 
-    const subjectStr = currentDept || 'Bachelor Honours';
+    const subjectStr = activeSyllabus === 'semester' ? 'Semester-wise CGPA' : 'Year-wise CGPA';
     const subjInput = document.getElementById('siSubject');
     if(subjInput) subjInput.value = subjectStr;
 
@@ -11311,13 +11341,11 @@ let activeModalLocks = 0;
     const examYear = get('siYear') || '-';
     const collegeRowHTML = `<div class="rs2-record-item rs2-full"><div class="rs2-field-label">College Name</div><div class="rs2-field-value">${college}</div></div>`;
 
-    const prog = PROGRAMS.find(p=>p.key===activeSyllabus);
-    const totalYears = PROGRAM_YEARS[activeSyllabus] || 1;
-    const yearOrdinal = totalYears > 1 ? (YEAR_NUM_LABEL[currentYear] || currentYear+'th') + ' ' + unitWord(activeSyllabus) + ' ' : '';
+    const totalYears = getUnitCount(activeSyllabus);
     const headerLine = buildExamHeaderLine('year', examYear);
-    const sectionTitle = `${prog ? displayProgramTitle(prog.title) : ''} ${yearOrdinal}Course wise Grade`.trim();
-    const isMastersProg = MASTERS_KEYS.includes(activeSyllabus);
-    const gpaFieldLabel = isMastersProg ? 'CGPA' : 'GPA';
+    const sectionTitle = `${unitFullLabel(activeSyllabus, currentYear)} Course wise Grade`;
+    const isMastersProg = false;
+    const gpaFieldLabel = 'GPA';
 
     const uRows = getUniversalRows(currentYear, activeSyllabus);
     const rawSubjects = [];
@@ -11418,7 +11446,7 @@ let activeModalLocks = 0;
       resultStatus = hasFail ? (isFinalYear ? 'Not Passed' : 'Not Promoted') : (isFinalYear ? 'Passed' : 'Promoted');
     }
 
-    const subjectLine = (currentDept || 'Bachelor Honours').toUpperCase();
+    const subjectLine = (activeSyllabus === 'semester' ? 'SEMESTER-WISE CGPA' : 'YEAR-WISE CGPA');
     const todayStr = new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
 
     const isFail = resultStatus === 'Not Passed' || resultStatus === 'Not Promoted';
@@ -11596,11 +11624,10 @@ let activeModalLocks = 0;
     const examYear = get('siYear') || '-';
     const collegeRowHTML = `<div class="rs2-record-item rs2-full"><div class="rs2-field-label">College Name</div><div class="rs2-field-value">${college}</div></div>`;
 
-    const prog = PROGRAMS.find(p=>p.key===activeSyllabus);
-    const totalYears = PROGRAM_YEARS[activeSyllabus] || 1;
+    const totalYears = getUnitCount(activeSyllabus);
     const headerLine = buildExamHeaderLine('transcript', examYear);
-    const isMasters = MASTERS_KEYS.includes(activeSyllabus);
-    const sectionTitle = `${prog ? displayProgramTitle(prog.title) : ''} Course wise ${isMasters ? 'Grade' : 'Letter Grade'}`.trim();
+    const isMasters = false;
+    const sectionTitle = `${activeSyllabus === 'semester' ? 'Semester-wise' : 'Year-wise'} Course wise Letter Grade`;
 
     const yearsData = [];
     let totalEarnedPoints = 0, totalCreditsAttemptedAll = 0, totalCreditsEarnedAll = 0, totalPossibleCredits = 0;
@@ -11678,7 +11705,7 @@ let activeModalLocks = 0;
     }
     const isFail = resultStatus === 'Not Passed';
 
-    const subjectLine = (currentDept || 'Bachelor Honours').toUpperCase();
+    const subjectLine = (activeSyllabus === 'semester' ? 'SEMESTER-WISE CGPA' : 'YEAR-WISE CGPA');
     const todayStr = new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
 
     let tableMarkup;
@@ -12000,15 +12027,11 @@ let activeModalLocks = 0;
     if(!vid || vid === 'home'){
       document.title = 'Gradzz - National University CGPA Calculator';
     } else if(vid === 'grading'){
-      const prog = PROGRAMS.find(p => p.key === activeSyllabus);
-      const sess = prog ? (SESSION_SHORT[prog.key] || '') : '';
-      const sessTag = sess ? ` (${sess.replace('-', '-')})` : '';
+      const modeTitle = activeSyllabus === 'semester' ? 'Semester-wise CGPA' : 'Year-wise CGPA';
       const uWord = unitWord(activeSyllabus);
-      const suffix = currentYear === 1 ? '1st' : currentYear === 2 ? '2nd' : currentYear === 3 ? '3rd' : `${currentYear}th`;
+      const suffix = YEAR_NUM_LABEL[currentYear] || `${currentYear}th`;
       const yLabel = `${suffix} ${uWord}`;
-      const dept = currentDept || 'Department';
-      const cleanDept = dept.replace(/^Department of\s+/i, '').replace(/^Dept\.\s*of\s+/i, '').trim();
-      document.title = `${cleanDept}${sessTag} · ${yLabel} | Gradzz`;
+      document.title = `${modeTitle} · ${yLabel} | Gradzz`;
     } else if(vid === 'about'){
       document.title = 'About | Gradzz';
     } else if(vid === 'faq'){
@@ -12196,59 +12219,11 @@ let activeModalLocks = 0;
     });
   }
 
-  (function(){
-    let i18nCurrentLang = 'en';
-    let i18nResizeTimer = null;
-    let i18nGlitchTimer = null;
-
-    function lockI18nHeights(){
-      const hero = document.querySelector('.hero');
-      if(!hero) return;
-      const swaps = document.querySelectorAll('.i18n-swap');
-      const savedTexts = [];
-      swaps.forEach(el=>{ savedTexts.push(el.innerHTML); });
-      hero.style.minHeight = '0px';
-      swaps.forEach(el=>{ el.innerHTML = el.dataset.en; });
-      const hEn = hero.getBoundingClientRect().height;
-      swaps.forEach(el=>{ el.innerHTML = el.dataset.bn; });
-      const hBn = hero.getBoundingClientRect().height;
-      hero.style.minHeight = Math.max(hEn, hBn) + 'px';
-      swaps.forEach((el,i)=>{ el.innerHTML = savedTexts[i]; });
-    }
-
-    function glitchSwap(){
-      const nextLang = i18nCurrentLang === 'en' ? 'bn' : 'en';
-      document.querySelectorAll('.i18n-swap').forEach(el=>{
-        el.classList.add('glitching');
-        setTimeout(()=>{ el.innerHTML = el.dataset[nextLang]; }, 450);
-        setTimeout(()=>{ el.classList.remove('glitching'); }, 1000);
-      });
-      i18nCurrentLang = nextLang;
-    }
-
-    function startI18nGlitch(){
-      stopI18nGlitch();
-      i18nGlitchTimer = setInterval(glitchSwap, 10000);
-    }
-    function stopI18nGlitch(){
-      if(i18nGlitchTimer){ clearInterval(i18nGlitchTimer); i18nGlitchTimer = null; }
-    }
-
-    window.addEventListener('load', ()=>{
-      lockI18nHeights();
-      if(!document.hidden) startI18nGlitch();
-    });
-    document.addEventListener('visibilitychange', ()=>{
-      if(document.hidden) stopI18nGlitch();
-      else startI18nGlitch();
-    });
-    window.addEventListener('resize', ()=>{
-      clearTimeout(i18nResizeTimer);
-      i18nResizeTimer = setTimeout(lockI18nHeights, 200);
-    });
-  })();
-
-  const YEAR_NUM_LABEL = {1:'1st', 2:'2nd', 3:'3rd', 4:'4th'};
+  const YEAR_NUM_LABEL = {
+    1:'1st', 2:'2nd', 3:'3rd', 4:'4th',
+    5:'5th', 6:'6th', 7:'7th', 8:'8th',
+    9:'9th', 10:'10th', 11:'11th', 12:'12th'
+  };
 
 
   /* ============================================================
@@ -12260,27 +12235,57 @@ let activeModalLocks = 0;
 
   function renderYearPills(){
     const wrap = document.getElementById('yearPills');
+    const addBtn = document.getElementById('addUnitBtn');
+    const removeBtn = document.getElementById('removeUnitBtn');
     if(!wrap) return;
-    const totalYears = PROGRAM_YEARS[activeSyllabus] || 1;
-    if(totalYears <= 1){
-      wrap.innerHTML = '';
-      wrap.style.display = 'none';
-      return;
-    }
+    const totalUnits = getUnitCount(activeSyllabus);
+    const uWord = unitWord(activeSyllabus);
+    const pillUnit = uWord === 'Semester' ? 'Sem' : uWord;
     wrap.style.display = 'inline-flex';
-    wrap.style.setProperty('--pc', totalYears);
+    wrap.style.setProperty('--pc', totalUnits);
     let html = '<span class="year-indicator" id="yearIndicator" aria-hidden="true"></span>';
-    for(let y=1; y<=totalYears; y++){
-      html += `<button type="button" class="year-pill${y===currentYear?' active':''}" onclick="setYear(${y})">${YEAR_NUM_LABEL[y]||y+'th'} ${unitWord(activeSyllabus)}</button>`;
+    for(let y=1; y<=totalUnits; y++){
+      html += `<button type="button" class="year-pill${y===currentYear?' active':''}" onclick="setYear(${y})">${YEAR_NUM_LABEL[y]||y+'th'} ${pillUnit}</button>`;
     }
     wrap.innerHTML = html;
+    if(addBtn){
+      addBtn.textContent = `+ Add ${pillUnit}`;
+      addBtn.disabled = totalUnits >= MAX_UNITS;
+    }
+    if(removeBtn){
+      removeBtn.style.display = totalUnits > 1 ? 'inline-flex' : 'none';
+      removeBtn.title = `Remove last ${pillUnit}`;
+      removeBtn.setAttribute('aria-label', `Remove last ${pillUnit}`);
+    }
     requestAnimationFrame(updateYearIndicator);
+  }
+
+  function addUnit(){
+    const currentCount = getUnitCount(activeSyllabus);
+    if(currentCount >= MAX_UNITS) return;
+    const nextCount = setUnitCount(currentCount + 1, activeSyllabus);
+    renderYearStatTiles();
+    renderYearPills();
+    setYear(nextCount);
+    recalc();
+  }
+
+  function removeLastUnit(){
+    const currentCount = getUnitCount(activeSyllabus);
+    if(currentCount <= 1) return;
+    try{ sessionStorage.removeItem(universalStorageKey(currentCount, activeSyllabus)); }catch(e){}
+    const nextCount = setUnitCount(currentCount - 1, activeSyllabus);
+    if(currentYear > nextCount) currentYear = nextCount;
+    renderYearStatTiles();
+    renderYearPills();
+    setYear(currentYear);
+    recalc();
   }
 
   function renderYearStatTiles(){
     const wrap = document.getElementById('rpStats');
     if (!wrap) return;
-    const totalYears = PROGRAM_YEARS[activeSyllabus] || 1;
+    const totalYears = getUnitCount(activeSyllabus);
     let html = '';
     for(let y=1; y<=totalYears; y++){
       const uWord = unitWord(activeSyllabus);
@@ -12839,7 +12844,7 @@ let activeModalLocks = 0;
     let totalCreditsAll = 0;
     let totalPossibleCreditsAll = 0;
 
-    const totalYears = PROGRAM_YEARS[activeSyllabus] || 1;
+    const totalYears = getUnitCount(activeSyllabus);
     for(let y=1; y<=totalYears; y++){
       const st = yearStats(currentDept, y);
       const tile = document.getElementById('statY'+y);
@@ -13100,7 +13105,7 @@ let activeModalLocks = 0;
   }
 
   function recalcTargetPlanner() {
-    const totalYears = PROGRAM_YEARS[activeSyllabus] || 1;
+    const totalYears = getUnitCount(activeSyllabus);
     const targetCgpa = getTargetCgpaValue();
 
     const goalMarkerEl = document.getElementById('tkGoalMarker');
@@ -13859,9 +13864,10 @@ window.CustomSelect = { init: build, refresh };
   function setShareCardScope(scopeKey) {
     activeShareScope = scopeKey;
 
-    const prog = (typeof PROGRAMS !== 'undefined' && PROGRAMS.find(p => p.key === activeSyllabus)) || null;
-    const progTitle = prog ? displayProgramTitle(prog.title) : 'Honours';
-    const totalYears = (typeof PROGRAM_YEARS !== 'undefined' && PROGRAM_YEARS[activeSyllabus]) || 4;
+    const isSemMode = activeSyllabus === 'semester';
+    const progTitle = isSemMode ? 'Semester-wise CGPA' : 'Year-wise CGPA';
+    const totalYears = getUnitCount(activeSyllabus);
+    const unitLabel = unitWord(activeSyllabus);
 
     // 1. Update scope badge in modal header and card details
     const badge = document.getElementById('scActiveYearBadge');
@@ -13875,7 +13881,7 @@ window.CustomSelect = { init: build, refresh };
       if(badge) badge.textContent = 'Cumulative CGPA';
       if(pillEl) pillEl.textContent = progTitle;
       if(metricTitleEl) metricTitleEl.textContent = 'Cumulative CGPA';
-      if(levelEl) levelEl.textContent = totalYears > 1 ? `${totalYears}-Year Degree` : '1-Year Degree';
+      if(levelEl) levelEl.textContent = `${totalYears} ${unitLabel}${totalYears > 1 ? 's' : ''}`;
       if(footerEl) footerEl.textContent = 'Academic Result Card';
 
       let totalEarnedPoints = 0, totalCreditsAll = 0, totalPossibleAll = 0;
@@ -13894,14 +13900,12 @@ window.CustomSelect = { init: build, refresh };
     } else {
       const conf = MODAL_SCOPE_CONFIG[scopeKey];
       const yNum = (conf && conf.yearNum) || parseInt(scopeKey.replace('y', '')) || 1;
-      const ordinal = (typeof UNIT_ORDINAL_WORD !== 'undefined' && UNIT_ORDINAL_WORD[yNum]) || (yNum + (yNum===1?'st':yNum===2?'nd':yNum===3?'rd':'th'));
-      const unitLabel = typeof unitWord === 'function' ? unitWord(activeSyllabus) : 'Year';
+      const ordinal = (typeof UNIT_ORDINAL_WORD !== 'undefined' && UNIT_ORDINAL_WORD[yNum]) || (yNum + 'th');
 
-      const isMastersScope = (typeof MASTERS_KEYS !== 'undefined') && MASTERS_KEYS.includes(activeSyllabus);
-      if(badge) badge.textContent = isMastersScope ? 'Masters Final Result' : `${ordinal} ${unitLabel} Result`;
+      if(badge) badge.textContent = `${ordinal} ${unitLabel} Result`;
       if(pillEl) pillEl.textContent = progTitle;
-      if(metricTitleEl) metricTitleEl.textContent = isMastersScope ? 'Masters Final GPA' : `${ordinal} ${unitLabel} GPA`;
-      if(levelEl) levelEl.textContent = isMastersScope ? 'Masters Final' : `${ordinal} ${unitLabel}`;
+      if(metricTitleEl) metricTitleEl.textContent = `${ordinal} ${unitLabel} GPA`;
+      if(levelEl) levelEl.textContent = `${ordinal} ${unitLabel}`;
       if(footerEl) footerEl.textContent = 'Academic Result Card';
 
       const st = yearStats(currentDept, yNum);
@@ -13912,9 +13916,9 @@ window.CustomSelect = { init: build, refresh };
       if(crEl) crEl.textContent = cd.earned + '/' + cd.total + ' Credits';
     }
 
-    // 3. Program / Department name
+    // 3. Mode label
     const deptEl = document.getElementById('scCardDept');
-    if(deptEl) deptEl.textContent = currentDept || 'Bachelor Honours';
+    if(deptEl) deptEl.textContent = isSemMode ? 'Semester-wise Mode' : 'Year-wise Mode';
 
     updateShareCardModalLive();
   }
