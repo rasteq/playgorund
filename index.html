@@ -1738,18 +1738,18 @@ nav.main-nav{
     ============================================================ */
     .program-grid {
       --pc-card: #ffffff;
-      --pc-hover: #eaedf2;
-      --pc-l1: #f1f5f9;
-      --pc-l2: #e2e8f0;
-      --pc-ink: #0f172a;
-      --pc-muted: #64748b;
-      --pc-acc: #0f172a;
+      --pc-hover: #ececec;
+      --pc-l1: #f2f2f2;
+      --pc-l2: #e5e5e5;
+      --pc-ink: #111111;
+      --pc-muted: #666666;
+      --pc-acc: #111111;
       --pc-acc-ink: #ffffff;
-      --pc-tint: #f1f5f9;
-      --pc-border: rgba(203,213,225,.9);
-      --pc-hover-border: rgba(15,16,16,.24);
-      --pc-layer-border: rgba(148,163,184,.28);
-      --pc-shadow: 0 2px 4px rgba(15,23,42,.04), 0 14px 28px -14px rgba(15,23,42,.18);
+      --pc-tint: #f2f2f2;
+      --pc-border: rgba(0,0,0,.12);
+      --pc-hover-border: rgba(0,0,0,.24);
+      --pc-layer-border: rgba(0,0,0,.10);
+      --pc-shadow: 0 2px 4px rgba(0,0,0,.04), 0 14px 28px -14px rgba(0,0,0,.16);
       --pc-hover-shadow: 0 6px 12px rgba(0,0,0,.08), 0 20px 36px -12px rgba(0,0,0,.24);
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
@@ -1758,13 +1758,13 @@ nav.main-nav{
     }
     [data-theme="dark"] .program-grid {
       --pc-card: #161616;
-      --pc-hover: #0a0a0c;
-      --pc-l1: #202024;
-      --pc-l2: #19191c;
+      --pc-hover: #0c0c0c;
+      --pc-l1: #202020;
+      --pc-l2: #191919;
       --pc-ink: #ffffff;
-      --pc-muted: #94a3b8;
+      --pc-muted: #999999;
       --pc-acc: #ffffff;
-      --pc-acc-ink: #0f172a;
+      --pc-acc-ink: #111111;
       --pc-tint: rgba(255,255,255,.05);
       --pc-border: rgba(255,255,255,.10);
       --pc-hover-border: rgba(255,255,255,.22);
@@ -1785,9 +1785,7 @@ nav.main-nav{
     }
     .program-card::before{background:var(--pc-l1);transform:translateY(10px) scale(.95);}
     .program-card::after{background:var(--pc-l2);transform:translateY(20px) scale(.9);}
-    .program-card:hover::before,
     .program-card:focus-visible::before{transform:translateY(16px) rotate(-2deg) scale(.96);}
-    .program-card:hover::after,
     .program-card:focus-visible::after{transform:translateY(32px) rotate(2.5deg) scale(.92);}
 
     .pc-face{
@@ -1798,7 +1796,6 @@ nav.main-nav{
       border-radius:28px;box-shadow:var(--pc-shadow);text-align:left;
       transition:transform .4s cubic-bezier(.3,.7,.3,1), background .3s, border-color .3s, box-shadow .3s;
     }
-    .program-card:hover .pc-face,
     .program-card:focus-visible .pc-face{
       transform:translateY(-6px);background:var(--pc-hover);border-color:var(--pc-hover-border);box-shadow:var(--pc-hover-shadow);
     }
@@ -1811,7 +1808,6 @@ nav.main-nav{
       border-radius:50%;background:var(--pc-tint);z-index:-1;
       transition:transform .45s cubic-bezier(.3,.7,.3,1);
     }
-    .program-card:hover .pc-blob,
     .program-card:focus-visible .pc-blob{transform:scale(1.4);}
 
     .pc-watermark{
@@ -1830,15 +1826,24 @@ nav.main-nav{
       display:inline-flex;align-items:center;gap:10px;
       font-size:14px;font-weight:700;color:var(--pc-muted);transition:color .25s;
     }
-    .program-card:hover .pc-action,
     .program-card:focus-visible .pc-action{color:var(--pc-ink);}
 
     .pc-go{
       width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
       background:var(--pc-acc);color:var(--pc-acc-ink);transition:transform .3s;
     }
-    .program-card:hover .pc-go,
     .program-card:focus-visible .pc-go{transform:rotate(-45deg) scale(1.1);}
+
+    @media (hover: hover) and (pointer: fine) {
+      .program-card:hover::before{transform:translateY(16px) rotate(-2deg) scale(.96);}
+      .program-card:hover::after{transform:translateY(32px) rotate(2.5deg) scale(.92);}
+      .program-card:hover .pc-face{
+        transform:translateY(-6px);background:var(--pc-hover);border-color:var(--pc-hover-border);box-shadow:var(--pc-hover-shadow);
+      }
+      .program-card:hover .pc-blob{transform:scale(1.4);}
+      .program-card:hover .pc-action{color:var(--pc-ink);}
+      .program-card:hover .pc-go{transform:rotate(-45deg) scale(1.1);}
+    }
 
 .modal-body{padding:22px 24px;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;}
     .modal-body::-webkit-scrollbar{display:none;width:0;height:0;}
