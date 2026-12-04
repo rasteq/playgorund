@@ -3517,37 +3517,6 @@ nav.main-nav{
       box-shadow:0 28px 70px rgba(0,0,0,0.75);
     }
 
-/* Perfect Center Alignment for Coming Soon Popup Across All Screen Sizes */
-    #soonModalOverlay{
-      align-items:center;
-      justify-content:center;
-      padding:16px;
-    }
-    #soonModalOverlay .modal-card-slate{
-      margin:auto;
-      margin-top:auto;
-      margin-bottom:auto;
-      max-width:440px;
-      width:100%;
-      border-radius:24px;
-      padding:24px 22px;
-      box-shadow:0 24px 60px -15px rgba(15,23,42,0.22);
-    }
-    @media (max-width:600px){
-      #soonModalOverlay{
-        padding:16px;
-        align-items:center;
-        justify-content:center;
-      }
-      #soonModalOverlay .modal-card-slate{
-        margin:auto;
-        margin-top:auto;
-        margin-bottom:auto;
-        padding:22px 18px;
-        border-radius:22px;
-      }
-    }
-
 .m-header{
       display:flex;align-items:center;justify-content:space-between;
       padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:16px;
@@ -6586,9 +6555,11 @@ nav.main-nav{
       text-align: center;
     }
 
+    table.marksheet col:first-child { width: 100px; }
+    table.marksheet col:last-child { width: 72px; }
     @media (max-width: 640px) {
-      table.marksheet col:first-child { width: 64px !important; }
-      table.marksheet col:last-child { width: 54px !important; }
+      table.marksheet col:first-child { width: 64px; }
+      table.marksheet col:last-child { width: 54px; }
       table.marksheet th { font-size: 11px; padding: 10px 6px; letter-spacing: 0.04em; }
       table.marksheet th.code { width: 64px; padding-left: 24px; padding-right: 6px; text-align: center; }
       table.marksheet th.action { width: 54px; padding-left: 4px; padding-right: 24px; text-align: right; }
@@ -7565,19 +7536,6 @@ main {
         padding: 18px 22px;
       }
     }
-
-  .rs2-alert-note {
-    margin: 10px 0;
-    padding: 8px 12px;
-    background: #FEF2F2;
-    border: 1px solid #FCA5A5;
-    border-radius: 6px;
-    color: #B91C1C;
-    font-size: 10px;
-    line-height: 1.4;
-    font-weight: 500;
-    text-align: left;
-  }
 
   </style>
 </head>
@@ -9244,7 +9202,6 @@ function faqCgpaFormulaHtml(){
     if (e.key === 'Escape' || e.keyCode === 27) {
       const hsSheet = document.getElementById('hsBottomSheet');
       const siModal = document.getElementById('studentInfoOverlay');
-      const soonModal = document.getElementById('soonModalOverlay');
       const menuOverlay = document.getElementById('mobileMenuOverlay');
       if (hsSheet && hsSheet.classList.contains('open')) {
         closeHelpSupportSheet();
@@ -10600,7 +10557,7 @@ let activeModalLocks = 0;
         ${headHTML}
         <div class="table-scroll">
           <table class="marksheet">
-            <colgroup><col style="width:100px"><col><col><col style="width:72px"></colgroup>
+            <colgroup><col><col><col><col></colgroup>
             <thead><tr><th class="code">Sub</th><th class="credit">Credit</th><th class="grade">Grade</th><th class="action"></th></tr></thead>
             <tbody id="subjectRows-${y}">${rowsHtml}<tr class="total state-default" id="totalRow-${y}"><td class="paper">${uWord} Total</td><td class="credit" id="totalCredits-${y}">0</td><td class="gpa-cell" id="totalGpa-${y}">0.00</td><td class="action"></td></tr></tbody>
           </table>
